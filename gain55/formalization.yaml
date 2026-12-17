@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: "A 5.5% gain in the Lonely Runner problem"
+  description: >-
+    For n ≥ 2 distinct positive integer speeds, the measure of times in
+    [0, 1] when all runners are farther than 211/(400n) from the observer
+    exceeds 10⁻¹⁴.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.NT]
+  msc2020: [11J13]
+sources:
+  - title: A 5.5 percent gain in the Lonely Runner problem
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/gain55.md
+    relationship: formalizes
+  - title: Preprint and verification guide
+    type: other
+    location: https://github.com/manthedan/lonely-runner/blob/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/README.md
+    relationship: background
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/lean
+    relationship: adapts
+    note: Port of the existing unconditional Lean 4.34.0 proof to Lean 4.37.0 and the module system.
+status:
+  scope: Unconditional measure bound for all finite sets of at least two positive integer speeds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LonelyRunner.gain55
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude, gpt-6.3-astra]
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The unit circle is represented by the closed unit interval with Lebesgue
+    measure. Both endpoints fail the separation condition. Absolute error
+    after rounding expresses distance to the nearest integer.
+review:
+  status: self-assessed
+  notes: >-
+    A fresh-context agent read only Challenge.lean and recovered the strict
+    measure and distance bounds, quantifiers and hypotheses. No human
+    review or registry acceptance is claimed.
+alignment:
+  namespace: LonelyRunner
+  statements:
+    - source: Section 1, proposed theorem
+      lean: LonelyRunner.gain55
+      module: Solution
+      status: proved

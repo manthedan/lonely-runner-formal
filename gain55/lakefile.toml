@@ -1,0 +1,22 @@
+name = "Gain55"
+version = "0.1.0"
+defaultTargets = ["Gain55", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Gain55"
+globs = ["Gain55", "Gain55.+", "LonelyRunner.+", "DoubleGap.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
