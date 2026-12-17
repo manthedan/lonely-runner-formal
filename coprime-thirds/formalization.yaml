@@ -1,0 +1,131 @@
+version: v0.4
+project:
+  name: Coprime sums at orders divisible by two or three
+  description: >-
+    Exact maximum sizes and all maximizers in cyclic groups of even order
+    or order divisible by three, sparse stability for odd multiples of
+    three, the imprimitive cycle criterion, and two eventual formulas
+    for the normal covering number of the alternating group.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20B30]
+sources:
+  - title: Coprime sums at orders divisible by two or three
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/98307854dc648d67dc57433529292cd4b3b9ed8a/coprime-thirds/README.md
+    relationship: formalizes
+    note: Theorems 1, 2 and 3.
+  - title: Averaging a sum equation with one exception
+    type: proof
+    location: https://github.com/manthedan/lonely-runner/blob/98307854dc648d67dc57433529292cd4b3b9ed8a/coprime-thirds/rank.md
+    relationship: formalizes
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: formalizes
+    note: >-
+      Lemma 3.1 is proved. The two covering formulas take the
+      two-cycle and three-cycle cases of Lemma 3.2 as a hypothesis.
+  - title: Removing primitive triples with a bounded number of prime tests
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/98307854dc648d67dc57433529292cd4b3b9ed8a/coprime-finite-primes/primitive-removal.md
+    relationship: adapts
+  - title: Finite rank certificates for odd normal coverings
+    type: data
+    location: https://github.com/manthedan/lonely-runner/blob/98307854dc648d67dc57433529292cd4b3b9ed8a/odd-normal-coverings/ranks.json.gz
+    relationship: adapts
+    note: Selection of inequalities in the proofs for rows of length five.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/801ecf0f647ba45ccfe2a96b5b2bf8c60d295008/coprime-odd/lean
+    relationship: adapts
+    note: >-
+      Local copies of the Kneser, uniform removal, even-order, block-orbit
+      and alternating cover arguments, with changes for this project.
+status:
+  scope: >-
+    Seven targets. The additive results and the two parts of the
+    imprimitive cycle criterion are unconditional. Only the two eventual
+    covering formulas have a literature hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CoprimeThirds.coprime_thirds_max
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeThirds.coprime_thirds_maximizers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeThirds.coprime_thirds_stability
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeThirds.imprimitive_common_divisor
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeThirds.imprimitive_criterion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeThirds.alternating_gamma_nine
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: CoprimeThirds.PrimitiveTypes for degrees greater than 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 1–5
+    - declaration: CoprimeThirds.alternating_gamma_three_q
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: CoprimeThirds.PrimitiveTypes for degrees greater than 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 1–5
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Parallel Lean proof development and independent statement
+        read-back with Lean and Mathlib v4.37.0.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The cyclic bounds are stated as integer cardinalities. The stability
+    estimate is uniform from order four on the specified odd orders.
+    The block grouping is a multiset of multisets, with the full group
+    preserving the fibers written out explicitly. The covering proof
+    uses a small-support commutator argument in the union case. The
+    targets concern covering numbers and do not classify all minimum covers.
+review:
+  status: self-assessed
+  notes: >-
+    Independent agents read the challenge statements alone to check
+    domains, arithmetic, quantifiers and small cases.
+alignment:
+  namespace: CoprimeThirds
+  conditional:
+    - CoprimeThirds.alternating_gamma_nine assumes PrimitiveTypes.
+    - CoprimeThirds.alternating_gamma_three_q assumes PrimitiveTypes.

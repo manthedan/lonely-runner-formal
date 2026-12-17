@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoprimeThirds.coprime_thirds_max",
+    "CoprimeThirds.coprime_thirds_maximizers",
+    "CoprimeThirds.coprime_thirds_stability",
+    "CoprimeThirds.imprimitive_common_divisor",
+    "CoprimeThirds.imprimitive_criterion",
+    "CoprimeThirds.alternating_gamma_nine",
+    "CoprimeThirds.alternating_gamma_three_q"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
