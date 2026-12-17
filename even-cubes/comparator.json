@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EvenCubes.even_cube_density",
+    "EvenCubes.sharp",
+    "EvenCubes.even_alternating_upper",
+    "EvenCubes.even_alternating_liminf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

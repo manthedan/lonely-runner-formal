@@ -1,0 +1,28 @@
+name = "EvenCubes"
+version = "0.1.0"
+defaultTargets = ["EvenCubes", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+# Untrusted: the proof development. `EvenCubes.PaperIndex` maps the numbered
+# statements of the preprint to their Lean declarations.
+[[lean_lib]]
+name = "EvenCubes"
+
+# Trusted: the statements, from Mathlib alone, each with `sorry` as its proof.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# Untrusted: the same statements, proved from the library `EvenCubes`.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

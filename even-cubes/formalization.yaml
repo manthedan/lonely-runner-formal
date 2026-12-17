@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Primitive cubes at even orders and the remaining lower limit for alternating groups
+  description: >-
+    Uniform supersaturation for primitive cubes in symmetric sets at even
+    orders, sharp examples at multiples of three, and the lower limit of
+    the normal covering ratio for alternating groups along even degrees.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20B30]
+sources:
+  - title: Primitive cubes at even orders and the remaining lower limit for alternating groups
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/f2f88613d4f95c9f2bc80bdbde112226a8978d7f/even-cubes/README.md
+    relationship: formalizes
+  - title: Four cycles and the lower limit for symmetric groups of odd degree
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/f2f88613d4f95c9f2bc80bdbde112226a8978d7f/odd-cubes/README.md
+    relationship: adapts
+    note: The finite profiles, matching argument and four-cycle count are adapted to even degrees.
+  - title: Removing primitive triples with a bounded number of prime tests
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/f2f88613d4f95c9f2bc80bdbde112226a8978d7f/coprime-finite-primes/primitive-removal.md
+    relationship: background
+    note: The symmetric common-set instance is proved by finite graph regularity.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+    note: The proof specializes to finite abelian groups.
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: adapts
+    note: >-
+      The upper construction uses Proposition 2.5. Lemma 3.1 is proved.
+      Lemma 3.2, cases 6–10, is an explicit hypothesis of the lower limit.
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/f2f88613d4f95c9f2bc80bdbde112226a8978d7f/odd-cubes/lean
+    relationship: adapts
+    note: The reused Lean modules are included locally and ported to v4.37.0.
+status:
+  scope: >-
+    All four challenge theorems are proved. The density, sharpness and
+    upper bound are unconditional. The lower limit takes the primitive
+    four-cycle classification as a theorem argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EvenCubes.even_cube_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: EvenCubes.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: EvenCubes.even_alternating_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: EvenCubes.even_alternating_liminf
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: EvenCubes.PrimitiveFourCycleTypes for degrees above 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 6–10
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The density statement uses a uniform positive excess. The lower limit
+    uses eventual lower and frequent upper inequalities with denominators
+    cleared. The covering number defaults to zero when no cover exists.
+    The proof uses finite estimates, a shared endpoint for nearby links,
+    direct removal of repeated steps on the diagonal, and second moments
+    yielding a sufficient weighted bound of 249/1000. The upper bound uses
+    a fixed finite prime sieve at each tolerance along primorial degrees.
+review:
+  status: self-assessed
+  notes: >-
+    A fresh-context agent read only Challenge.lean, translated every
+    definition and theorem back to mathematics, and checked quantifiers,
+    parity, natural subtraction, domains and nonvacuity.
+alignment:
+  namespace: EvenCubes
+  statements:
+    - source: Additive theorem at even orders
+      lean: EvenCubes.even_cube_density
+      module: Solution
+      status: proved
+    - source: Equality examples at all positive multiples of three
+      lean: EvenCubes.sharp
+      module: Solution
+      status: proved
+    - source: Group application, upper bound along primorial degrees
+      lean: EvenCubes.even_alternating_upper
+      module: Solution
+      status: proved
+    - source: Kourovka Problem 20.17, alternating groups along even degrees
+      lean: EvenCubes.even_alternating_liminf
+      module: Solution
+      status: proved
+      note: Conditional on EvenCubes.PrimitiveFourCycleTypes.
+acknowledgements: Lean and Mathlib contributors.

@@ -18,7 +18,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
-      request_id: intcubes0001
+      request_id: intcubes0002
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"interval-cubes","comparator_config_path":"interval-cubes/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

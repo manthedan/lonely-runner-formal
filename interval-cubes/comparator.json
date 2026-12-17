@@ -6,11 +6,7 @@
     "IntervalCubes.size_bound",
     "IntervalCubes.sharp"
   ],
-  "definition_names": [
-    "IntervalCubes.cubes",
-    "IntervalCubes.excess",
-    "IntervalCubes.record"
-  ],
+  "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
