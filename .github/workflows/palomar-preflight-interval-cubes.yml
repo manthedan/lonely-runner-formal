@@ -1,0 +1,24 @@
+name: Palomar preflight — interval-cubes
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "interval-cubes/**"
+      - ".github/workflows/palomar-preflight-interval-cubes.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: intcubes0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"interval-cubes","comparator_config_path":"interval-cubes/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

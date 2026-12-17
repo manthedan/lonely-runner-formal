@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Proper three-cubes in an interval
+  description: >-
+    A quantitative bound on ordered proper three-cubes in sets of integers
+    with large prefix excess over density two thirds, its cardinality
+    corollary and the sharp leading-density construction.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [11B13, 11B75]
+sources:
+  - title: Proper three-cubes in an interval
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4de72981cc61336e75d68dba7a04f70fc8a27c6a/interval-cubes/README.md
+    relationship: formalizes
+  - title: Sum-free sets above one third
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4de72981cc61336e75d68dba7a04f70fc8a27c6a/weighted-sum-free/dense.md
+    relationship: adapts
+    note: The cyclic covering assertion of Lemma 1 is proved by a finite boundary argument.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+    note: The proof for finite abelian groups adapts the repository's OddCubes modules.
+related_formalizations: []
+status:
+  scope: >-
+    All three challenge theorems are unconditional. The example gives
+    the sharp leading density for sets without proper three-cubes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: IntervalCubes.supersaturation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: IntervalCubes.size_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: IntervalCubes.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The constants in the statements are unchanged. The covering proof uses
+    minimal boundary sets. The Fourier estimate treats the three harmonics
+    separately and gives a cluster of size at least H/14000. The sharpness
+    theorem treats the terminal interval construction. The optional count
+    for positive excess in the source is outside the challenge.
+review:
+  status: self-assessed
+  notes: >-
+    A separate agent read only Challenge.lean and translated its declarations
+    back to mathematics. The audit checked quantifiers, integer endpoints,
+    real arithmetic, the zero case and the ordered count.
+alignment:
+  namespace: IntervalCubes
+  statements:
+    - source: Theorem (1)
+      lean: IntervalCubes.supersaturation
+      module: Solution
+      status: proved
+    - source: Cardinality corollary
+      lean: IntervalCubes.size_bound
+      module: Solution
+      status: proved
+    - source: Sharpness at density two thirds
+      lean: IntervalCubes.sharp
+      module: Solution
+      status: proved
