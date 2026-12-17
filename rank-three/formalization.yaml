@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A uniform large-cofactor theorem for the rank-three Davenport problem
+  description: >-
+    The Davenport constant of C_p × C_p × C_(pq) is pq + 2p − 2 for
+    every prime p and all q above one effective absolute threshold.
+    The lower bound holds for all positive q.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B13, 11B75]
+sources:
+  - title: A uniform large-cofactor theorem for the rank-three Davenport problem
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/bc408aaf465d270b8a4f3673519909233eb4f9ca/rank-three/README.md
+    relationship: formalizes
+  - title: A lattice point problem and additive number theory
+    authors: [Noga Alon, Moshe Dubiner]
+    type: paper
+    location: https://www.tau.ac.il/~nogaa/PDFS/centroid.pdf
+    relationship: adapts
+    note: Theorem 1.1 for primes in dimension three is proved in the project.
+status:
+  scope: >-
+    Both challenge theorems are unconditional. The development also proves
+    the bounded lifting lemma, the weighted cancellation proposition and
+    its rational consequence. The separate small-cofactor criterion is
+    outside the scope of the large-cofactor theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: RankThree.davenport_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: RankThree.davenport_rank_three
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The witness RankThree.cutoff uses an Alon–Dubiner multiplier of 10^114
+    and a finite Fourier partition for bounded lifting. Four disjoint
+    reserves allow simultaneous correction of signed equations. The main
+    argument deletes blocks of weight p to rule out wrapping and uses a
+    shifted binomial for the final alternating sum. The threshold differs
+    from the one in constants.md.
+review:
+  status: self-assessed
+  notes: >-
+    A fresh-context agent read only Challenge.lean, translated both
+    definitions and both theorems back to mathematics and checked the
+    quantifiers, nonvacuity, natural subtraction and boundary cases.
+alignment:
+  namespace: RankThree
+  statements:
+    - source: Standard basis construction in section 1
+      lean: RankThree.davenport_lower
+      module: Solution
+      status: proved
+    - source: Uniform large-cofactor theorem
+      lean: RankThree.davenport_rank_three
+      module: Solution
+      status: proved
+    - source: Alon–Dubiner Theorem 1.1 in dimension three for primes
+      lean: RankThree.alonDubiner
+      module: RankThree.AlonDubiner
+      status: proved
+    - source: Lifting bounded modular discrepancies
+      lean: RankThree.bounded_lifting
+      module: RankThree.Lifting
+      status: proved
+    - source: Weighted cancellation in a line
+      lean: RankThree.weighted_line
+      module: RankThree.Weighted
+      status: proved
+    - source: Weighted cancellation in a plane
+      lean: RankThree.weighted_plane
+      module: RankThree.Weighted
+      status: proved
+    - source: Rational cancellation and the maximum lower bound
+      lean: RankThree.rational_max_intrinsic
+      module: RankThree.Rational
+      status: proved
+acknowledgements: Lean and Mathlib contributors.
