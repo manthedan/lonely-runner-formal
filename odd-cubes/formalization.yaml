@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Four cycles and the lower limit for symmetric groups of odd degree
+  description: >-
+    Lean proofs of the odd-order cube density theorem, the sharp examples,
+    and the upper bound for the symmetric-group lower limit. The matching
+    lower bound assumes the primitive four-cycle classification in
+    Eberhard–Mellon, Lemma 3.2, cases 6–10.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20B30]
+sources:
+  - title: Four cycles and the lower limit for symmetric groups of odd degree
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/odd-cubes/README.md
+    relationship: formalizes
+    note: The lower bound makes the primitive classification explicit.
+  - title: Removing primitive triples with a bounded number of prime tests
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/coprime-finite-primes/primitive-removal.md
+    relationship: background
+    note: The symmetric common-set case is proved by a finite graph argument.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+    note: Finite ambient group. Induction on thickened summands avoids quotient types.
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: adapts
+    note: The upper bound follows the method of Proposition 2.5. Lemma 3.1 is proved. Lemma 3.2, cases 6–10, is an explicit hypothesis.
+related_formalizations: []
+status:
+  scope: >-
+    All four challenge statements are proved. Only odd_symmetric_liminf
+    has a literature dependency, expressed as a theorem argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: OddCubes.odd_cube_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddCubes.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddCubes.odd_symmetric_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddCubes.odd_symmetric_liminf
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: PrimitiveFourCycleTypes for degrees above 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 6–10
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The density theorem uses uniform positive excess. The liminf uses
+    eventual lower and frequent upper inequalities with denominators cleared.
+    The upper construction uses a fixed finite set of odd primes for each
+    tolerance. Zero is the default for gamma if no finite cover exists.
+    Primitive removal uses a regularity argument with residue constraints.
+    The profile proof absorbs all finite errors into a uniform slack and
+    shortens the earlier pair interval. The group theorem states its
+    primitive classification input explicitly.
+review:
+  status: self-assessed
+  notes: >-
+    A fresh-context agent read only Challenge.lean in the project, compared the
+    classification with the published lemma, and checked quantifiers,
+    domains and edge cases. No human endorsement or registry acceptance is
+    claimed.
+alignment:
+  namespace: OddCubes
+  statements:
+    - source: Additive theorem
+      lean: OddCubes.odd_cube_density
+      module: Solution
+      status: proved
+    - source: Equality example
+      lean: OddCubes.sharp
+      module: Solution
+      status: proved
+    - source: Section 7 upper bound
+      lean: OddCubes.odd_symmetric_upper
+      module: Solution
+      status: proved
+    - source: Section 7 lower limit
+      lean: OddCubes.odd_symmetric_liminf
+      module: Solution
+      status: proved
+      note: Conditional on OddCubes.PrimitiveFourCycleTypes, Eberhard–Mellon Lemma 3.2 (6)–(10).
+acknowledgements: Lean and Mathlib contributors.
