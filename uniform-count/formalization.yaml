@@ -1,0 +1,451 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Uniform kernel sums and the rank-three Davenport constant
+  description: >-
+    Complete unconditional Lean formalization of Theorems 1 and 2.
+    The error in the rank-three Davenport asymptotic is additive and
+    uniform in the cofactor. The kernel-sum count holds for every
+    finite abelian extension of a rank-three cube by a cyclic group,
+    with one cutoff for all target counts and all kernel orders.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B13, 11B75]
+sources:
+  - title: Uniform kernel sums and the rank-three Davenport constant
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
+    relationship: formalizes
+    note: Theorems 1 and 2, the sharpness construction and the projection and transfer arguments.
+  - title: Supported cyclic marks and the rank-three Davenport constant
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
+    relationship: formalizes
+    note: Supported lattice selection in ranks one through three, including arbitrary cyclic marks in rank three.
+  - title: Cyclic colors in translated lattice boxes
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
+    relationship: formalizes
+    note: Long slices, partial runs and planar estimates for the small sets of marks used in the proof.
+  - title: Supported selections with marks modulo three
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/supported/README.md
+    relationship: formalizes
+    note: Supported zero modulo three follows from rank-three selection at m = q = 3.
+  - title: Saturated differences of lattice points in a zonoid
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/three-colors/saturation.md
+    relationship: formalizes
+    note: Implemented for supported sites of minimal compressed failures.
+  - title: Half-open selections for prime-power index
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/three-colors/prime-power.md
+    relationship: formalizes
+    note: Global selection outside a prescribed set of prime-order marks by binomial carries.
+  - title: A Course on Lattice Polytopes
+    authors: [Christian Haase, Benjamin Nill, Andreas Paffenholz]
+    type: book
+    location: https://www2.mathematik.tu-darmstadt.de/~paffenholz/daten/preprints/20260324_Lattice_Polytopes.pdf#page=145
+    relationship: adapts
+    note: Section 6, Scarf's residue-table argument for White's theorem and the width-one theorem of Howe.
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
+    relationship: adapts
+    note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
+status:
+  scope: >-
+    Complete unconditional formalization of both main theorems, with
+    40 compared theorems in total. Theorem 2 has one threshold depending
+    only on the positive error tolerance, before n, m, q, the extension
+    and the list. Theorem 1 gives both bounds for every positive cofactor
+    after a single threshold. The library proves supported selection,
+    the two-row exclusion and the projection exclusion for every positive
+    target count. All cases of the critical induction are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UniformCount.kernel_sums_exact_sequence
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_uniform_asymptotic
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_prime_powers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.short_vector_zero
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_linear
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_linear
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_shared_power
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_cube
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_prime_kernel
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.exchange_growth
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.exchange_exponent
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_disjoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.box_disjoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.first_vector_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.second_vector_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.class_lift_concentration
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_line
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.translated_planar_long
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.horizontal_packets
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.third_projection_split
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_moment_separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.seven_parities
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.translated_planar_short_runs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.moving_lattice_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_plane
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_short_site
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.global_selection_prime
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_case_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_cofactor_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.planar_exclusion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_case_large
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_case
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.full_rank
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: >-
+        Lean and Mathlib v4.37.0, interactive proof development, a
+        separate statement audit, signature and dependency checks,
+        LeanExport, Nanoda and the additional Lean toolchain checkers.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The proof passes through large prime-power divisors using disjoint
+    blocks and pullbacks. A binomial carry polynomial treats the case
+    of kernel order p over a cube of exponent p^k. The digit growth
+    proof groups relative orders using integer products. In dimension
+    one a pivot class permits a short vector zero on coverage. The
+    full-rank transfer uses a finite grid of capacities. In dimension
+    two the failure of site containment gives the target for refinement.
+    Equal particles and integer energy give parity compression. Minimizing
+    the sum of the two coordinate widths replaces the shortest-vector
+    construction. A finite truncation and a first-level width argument
+    finish the planar branch without the general translated count.
+    For rank-three selection, face-supported integer representations
+    allow minimization of the quadratic energy over real weights.
+    Counting unused parities in the generated lattice bounds the
+    resulting list by eight directions. At total weight above seven,
+    one or two half counts give an unsupported lattice point in such
+    a minimizing list. Counting primitive ray steps and deleting parts
+    of a diagonal plane proves the four-mark induction step. For the
+    smaller cases, separation in count space and a determinant argument
+    give reflection and saturation. The degree-two moment forces any
+    exceptional pair of marks to have difference of order three.
+    A second energy minimum in the generated lattice preserves bounds
+    on the mass transferred to each face. A comparison of the original
+    and compressed triangles recovers supported zeros modulo three.
+    At three allowed marks, a width-one argument for the empty
+    eight-vertex hull gives two unimodular parallelograms. Translated
+    planar slices force a three-term progression. A cubic moment
+    and separate arguments at orders four, five and six complete
+    the proof. These arguments are internal to Lean and preserve
+    the original thresholds and quantifiers.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean imports only the challenge and Mathlib. It
+    checks the expanded statement of Theorem 2 and proves the equivalent
+    formulation using the full set of attained residues. It checks the
+    uniform bounds in Theorem 1, derives the normalized little-o estimate, proves
+    leastness of the Davenport constant for every finite abelian group,
+    and constructs exact extensions and lengths above the threshold.
+    CheckSignatures.lean compares theorem types and definition bodies
+    in separate environments and rejects a dependency on the challenge.
+    CheckAxioms.lean covers each compared theorem. Lake Comparator
+    accepted the challenge and solution exports. The extended export
+    passed all six kernels in the toolchain. These export replays ran
+    without Bubblewrap because the host denied loopback setup.
+alignment:
+  namespace: UniformCount
+  statements:
+    - source: Theorem 2
+      lean: UniformCount.kernel_sums_exact_sequence
+      status: proved uniformly in the target count, kernel order and extension
+    - source: Theorem 1
+      lean: UniformCount.davenport_uniform_asymptotic
+      status: proved with additive error uniform over all positive cofactors
+    - source: Sharpness example
+      lean: UniformCount.kernel_sums_sharp
+      status: proved
+    - source: Lower bound in Theorem 1
+      lean: UniformCount.davenport_lower
+      status: proved for all positive n and q
+    - source: Theorem 1 at powers of a common prime
+      lean: UniformCount.davenport_prime_powers
+      status: exact equality
+    - source: Groups, short zero in the projected cube
+      lean: UniformCount.short_vector_zero
+      status: proved with an explicit constant
+    - source: Groups, uniform linear bound for Theorem 2
+      lean: UniformCount.kernel_sums_linear
+      status: proved
+    - source: Uniform linear bound for Theorem 1
+      lean: UniformCount.davenport_linear
+      status: proved
+    - source: Theorem 2 at m = 1
+      lean: UniformCount.kernel_sums_one
+      status: proved
+    - source: Theorem 1 with a large prime-power divisor of n and prime-power cofactor
+      lean: UniformCount.davenport_shared_power
+      status: proved for q a power of the prime in the large divisor
+    - source: Theorem 1 at q = 1
+      lean: UniformCount.davenport_cube
+      status: proved
+    - source: Theorem 2 at prime kernel order and a cube of exponent a power of the same prime
+      lean: UniformCount.kernel_sums_prime_kernel
+      status: proved with the exact integer threshold
+    - source: Projection, growth of the marks of disjoint exchanges
+      lean: UniformCount.exchange_growth
+      status: proved
+    - source: Projection, exponent of the subgroup generated by exchanges
+      lean: UniformCount.exchange_exponent
+      status: proved
+    - source: Groups Section 1, equation (1), rank two
+      lean: UniformCount.plane_disjoint
+      status: proved
+    - source: Groups Section 1, equation (1), rank three
+      lean: UniformCount.box_disjoint
+      status: proved with an explicit constant
+    - source: Projection Sections 3 to 5, dimension zero
+      lean: UniformCount.first_vector_projection
+      status: proved
+    - source: Groups Section 2 and Projection Sections 3 to 5, dimension one
+      lean: UniformCount.second_vector_projection
+      status: proved
+    - source: Limits Section 6, exceptional lifts
+      lean: UniformCount.class_lift_concentration
+      status: proved
+    - source: Supported lattice theorem in rank one
+      lean: UniformCount.supported_selection_line
+      status: proved
+    - source: Translated planar count for long horizontal slices
+      lean: UniformCount.translated_planar_long
+      status: proved in this special case
+    - source: Limits Section 8, final horizontal packets
+      lean: UniformCount.horizontal_packets
+      status: proved with an explicit rounding allowance
+    - source: Projection Sections 3 to 5, dimension two
+      lean: UniformCount.third_projection_split
+      status: proved
+    - source: Supported polynomial nonseparation
+      lean: UniformCount.supported_moment_separation
+      status: proved for integer polynomials in any finite number of coordinates
+    - source: Supported lattice theorem at m = 1
+      lean: UniformCount.supported_selection_one
+      status: proved
+    - source: Rank-three parity compression
+      lean: UniformCount.seven_parities
+      status: proved for real pullbacks under the global site cost condition
+    - source: Translated planar count with partial horizontal runs
+      lean: UniformCount.translated_planar_short_runs
+      status: proved product bound
+    - source: Limits Section 7, equation (8)
+      lean: UniformCount.moving_lattice_bound
+      status: proved quantitative width estimate
+    - source: Supported lattice theorem in rank two
+      lean: UniformCount.supported_selection_plane
+      status: proved for arbitrary cyclic marks
+    - source: Short supported sites in rank three
+      lean: UniformCount.supported_short_site
+      status: proved at total weight above 8 with arbitrary positive cost tolerance
+    - source: Half-open lattice selection for prime marks
+      lean: UniformCount.global_selection_prime
+      status: proved with prime-power denominators in every dimension, without the integer support requirement
+    - source: Supported lattice theorem at m = 2
+      lean: UniformCount.supported_selection_two
+      status: proved
+    - source: Two-row exclusion at m = 2
+      lean: UniformCount.plane_case_two
+      status: proved
+    - source: Theorem 2 at m = 2
+      lean: UniformCount.kernel_sums_two
+      status: proved
+    - source: Theorem 1 at q = 2
+      lean: UniformCount.davenport_cofactor_two
+      status: proved
+    - source: Supported lattice theorem in rank three
+      lean: UniformCount.supported_selection
+      status: proved for all positive target counts and arbitrary cyclic marks
+    - source: Limits Sections 7 and 8, terminal planar exclusion
+      lean: UniformCount.planar_exclusion
+      status: proved
+    - source: Two-row exclusion at large target counts
+      lean: UniformCount.plane_case_large
+      status: proved for m at least 6
+    - source: Two-row exclusion after the third projection split
+      lean: UniformCount.plane_case
+      status: proved for every positive target count
+    - source: Limits Section 6, full rank
+      lean: UniformCount.full_rank
+      status: proved uniformly in the kernel order
+acknowledgements: Lean and Mathlib contributors.
