@@ -45,11 +45,20 @@ selected intermediate theorems. Nanoda checks the exported proof and its
 dependencies with only `propext`, `Classical.choice` and `Quot.sound` allowed.
 
 For additional Lean kernel replay, run `./verify.sh --skip-cache --replay`
-or `./verify.sh --skip-cache --fresh`. See the [project metadata](formalization.yaml),
-[provenance](https://github.com/manthedan/lonely-runner/blob/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/docs/provenance.md) and
-[Uyar's license](LonelyRunner/LICENSE). The [MIT license](LICENSE) applies
-to the code and build configuration. It excludes the preprint and prose
-documentation. Third-party sources retain their own notices.
+or `./verify.sh --skip-cache --fresh`.
+
+## License and provenance
+
+The [MIT license](LICENSE) covers the code, build configuration and
+documentation in this directory, including this README. The separately
+hosted preprint is outside this grant. See the [preprint’s terms](https://github.com/manthedan/lonely-runner/blob/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/docs/provenance.md#sources-and-terms).
+
+The [project metadata](formalization.yaml) identifies the earlier Lean
+proofs used here. The [LonelyRunner modules](LonelyRunner/) retain
+[Ali Uyar’s MIT notice](LonelyRunner/LICENSE). [Small.lean](Gain55/Small.lean)
+uses `pair_overlap` from [Overlap.lean](LonelyRunner/Overlap.lean) directly.
+[ShiftCore.lean](DoubleGap/ShiftCore.lean) adapts its lattice count and
+floor integrals to real offsets and both orderings of the speeds.
 
 ## Small cases and necessary conditions
 

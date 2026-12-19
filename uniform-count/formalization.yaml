@@ -52,6 +52,11 @@ sources:
     relationship: adapts
     note: Section 6, Scarf's residue-table argument for White's theorem and the width-one theorem of Howe.
 related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/6bc5ae8cf473b757ce0b39c4cb521042480d8260/uniform-count/lean
+    relationship: other
+    note: >-
+      This package reproduces the Lean sources and comparator configuration
+      of the original uniform-count formalization without changes.
   - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
     relationship: adapts
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.

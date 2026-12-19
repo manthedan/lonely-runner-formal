@@ -25,6 +25,18 @@ related_formalizations:
   - id: https://github.com/manthedan/lonely-runner/tree/bdb1ef22b0318449c538e6f4940ed20cc6d02187/gain55-preprint/lean
     relationship: adapts
     note: Port of the existing unconditional Lean 4.34.0 proof to Lean 4.37.0 and the module system.
+  - id: https://github.com/manthedan/lonely-runner/tree/1b1d5d3a16df15e2575f278f7865e4c55f07f574/DoubleGap
+    relationship: adapts
+    note: >-
+      The earlier two-percent proof supplies the DoubleGap modules and
+      the small-case, translation and common-divisor arguments.
+  - id: https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/161-lonely-runner-gap/lean/LonelyRunner
+    relationship: adapts
+    note: >-
+      The ten LonelyRunner modules come from Ali Uyar’s MIT-licensed Lean
+      formalization. Gain55/Small.lean uses pair_overlap from Overlap.lean
+      directly. DoubleGap/ShiftCore.lean adapts its lattice count and floor
+      integrals to real offsets and both orderings of the speeds.
 status:
   scope: Unconditional measure bound for all finite sets of at least two positive integer speeds.
   sorry_count: 0

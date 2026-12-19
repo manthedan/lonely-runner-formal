@@ -1,11 +1,3 @@
-Scope of this license
-
-This license covers only the project's code, including the Lean sources,
-build and verification scripts, workflow, build configuration and Typst
-template. The paper (Markdown and PDF), README and prose documentation
-are excluded. Third-party code retains its own notices. See
-LonelyRunner/LICENSE for Ali Uyar's MIT license.
-
 MIT License
 
 Copyright (c) 2026 Lonely Runner contributors

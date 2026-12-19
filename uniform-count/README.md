@@ -2,8 +2,8 @@
 
 This Lean 4.37.0 project proves **both main theorems** of
 [the paper](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md).
-All 40 theorems in [Solution.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/Solution.lean) are unconditional.
-[Challenge.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/Challenge.lean) states them using Mathlib alone. The proof library
+All 40 theorems in [Solution.lean](Solution.lean) are unconditional.
+[Challenge.lean](Challenge.lean) states them using Mathlib alone. The proof library
 and the solution are independent of the challenge.
 
 Write $C_s=\mathbb Z/s\mathbb Z$. The Davenport constant $D(G)$ is
@@ -28,8 +28,8 @@ as sums of nonempty subsets of positions. This includes nonsplit extensions.
 
 For Theorem 1, reduce the last coordinate of $C_n^2\oplus C_{nq}$
 modulo $n$ and take $m=q$. Attaining every mark includes zero.
-[Asymptotic](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Asymptotic.lean) uses $\varepsilon/2$ in the count so that rounding and the
-additive two fit within $\varepsilon n$. [Sharp](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Sharp.lean) supplies the matching
+[Asymptotic](UniformCount/Asymptotic.lean) uses $\varepsilon/2$ in the count so that rounding and the
+additive two fit within $\varepsilon n$. [Sharp](UniformCount/Sharp.lean) supplies the matching
 lower bound.
 
 ## Proved results
@@ -85,11 +85,11 @@ positions. Witness sets for different marks may overlap.
 
 ## How the proofs fit together
 
-[PaperIndex](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PaperIndex.lean) connects the two projection branches to the main results.
-The full-rank branch uses [Selection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Selection.lean). The other branch uses the
-planar exclusion in [PlanarClosure](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarClosure.lean). Together they give
+[PaperIndex](UniformCount/PaperIndex.lean) connects the two projection branches to the main results.
+The full-rank branch uses [Selection](UniformCount/Selection.lean). The other branch uses the
+planar exclusion in [PlanarClosure](UniformCount/PlanarClosure.lean). Together they give
 `plane_exclusion` and `projection_exclusion` for every $m\ge1$.
-The theorem `projectionInput` supplies all the cases used by [Uniform](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Uniform.lean).
+The theorem `projectionInput` supplies all the cases used by [Uniform](UniformCount/Uniform.lean).
 A finite maximum handles $m<B$. For $m\ge B$, a short
 vector zero advances the induction at cost exactly $n$. The passage
 from large prime powers to arbitrary large $n$ uses a large prime-power
@@ -101,16 +101,16 @@ See [Groups](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba4998
 
 ### Counting and transfer
 
-* [Carry.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Carry.lean) lifts each coordinate generator.
+* [Carry.lean](UniformCount/Carry.lean) lifts each coordinate generator.
   On a projected zero, the binomial coefficient of order $p^k$ recovers
   the corresponding carry modulo $p$. Multiplication by one linear
   factor per forbidden mark then gives Boolean cancellation in
-  [PrimeKernel.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PrimeKernel.lean).
-* [Marks.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Marks.lean) appends a deleted block to every
+  [PrimeKernel.lean](UniformCount/PrimeKernel.lean).
+* [Marks.lean](UniformCount/Marks.lean) appends a deleted block to every
   residual witness, including the empty set. Unless the residual tuple
   already has a zero sum, including the empty set adds a distinct mark.
   This proves the induction for large $m$ without spending any surplus.
-* [Transfer.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Transfer.lean) compresses disjoint blocks
+* [Transfer.lean](UniformCount/Transfer.lean) compresses disjoint blocks
   and tests their sums in a pullback extension. Every sufficiently large
   integer has a large prime-power divisor, since an integer greater than
   $D!$ has a prime-power divisor greater than $D$. This gives the passage
@@ -121,82 +121,82 @@ See [Groups](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba4998
 
 ### Packing, exchanges and the first projection
 
-* [PlanePacking.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanePacking.lean) proves the prime
+* [PlanePacking.lean](UniformCount/PlanePacking.lean) proves the prime
   short-zero lemma and inducts on the smaller modulus.
-  [BoxPacking.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoxPacking.lean) uses disjoint Alon–Dubiner
-  packets. [CubeFactors.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CubeFactors.lean) splits off
+  [BoxPacking.lean](UniformCount/BoxPacking.lean) uses disjoint Alon–Dubiner
+  packets. [CubeFactors.lean](UniformCount/CubeFactors.lean) splits off
   successive coordinates of maximal image order at prime powers.
-  [SmallSubgroup.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SmallSubgroup.lean) gives the quadratic
+  [SmallSubgroup.lean](UniformCount/SmallSubgroup.lean) gives the quadratic
   and cubic size lower bounds of Groups §1 quantitatively.
-* [PoolGrowth.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PoolGrowth.lean) proves a cover, descent
+* [PoolGrowth.lean](UniformCount/PoolGrowth.lean) proves a cover, descent
   or new row given robust generation and a valid exchange budget.
-  [DigitGrowth.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/DigitGrowth.lean) groups digit lengths
+  [DigitGrowth.lean](UniformCount/DigitGrowth.lean) groups digit lengths
   until their product reaches the truncation scale.
-  [FourierProjection.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FourierProjection.lean) controls
-  exceptional weight using translation boundaries. [ExtendRow.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ExtendRow.lean)
+  [FourierProjection.lean](UniformCount/FourierProjection.lean) controls
+  exceptional weight using translation boundaries. [ExtendRow.lean](UniformCount/ExtendRow.lean)
   uses finite duality to extend the reduced character.
-  [FirstProjection.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FirstProjection.lean) iterates the
+  [FirstProjection.lean](UniformCount/FirstProjection.lean) iterates the
   test on actual subgroups. In dimension zero, a covering pool cancels
   one unused position, giving a short zero.
-* [PoolBound.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PoolBound.lean) proves Projection (4) for
+* [PoolBound.lean](UniformCount/PoolBound.lean) proves Projection (4) for
   labeled covering pools given a fillable site. It includes the disjoint
   configuration deletion and permits all subsequent subgroups.
-* [FullRank.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FullRank.lean) proves the fixed-support
+* [FullRank.lean](UniformCount/FullRank.lean) proves the fixed-support
   rounding step given integral relations spanning the real correction,
   sufficient slack, and mark containment for feasible counts. Its bound
-  is independent of the integral representative. [LiftConcentration.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LiftConcentration.lean)
-  supplies the exceptional-lift bound. [LineSites.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LineSites.lean)
-  and [PlanarSlices.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarSlices.lean) give the
+  is independent of the integral representative. [LiftConcentration.lean](UniformCount/LiftConcentration.lean)
+  supplies the exceptional-lift bound. [LineSites.lean](UniformCount/LineSites.lean)
+  and [PlanarSlices.lean](UniformCount/PlanarSlices.lean) give the
   one-dimensional coset count and the long-slice planar result.
 
 ### The second projection and the full-rank transfer
 
-* [RowExchange](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowExchange.lean) orients the smallest
+* [RowExchange](UniformCount/RowExchange.lean) orients the smallest
   nonzero absolute row height $w$ positively. All first arms use pivot
   positions of height $w$. Exchanging $w$ copies of another height $z$
   against $z$ pivot copies (moving negative terms to the second arm)
-  implements a class relation. [RowSamples](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowSamples.lean)
+  implements a class relation. [RowSamples](UniformCount/RowSamples.lean)
   charges each position a bounded family of comparisons. The estimates
   give either exact class relations in a smaller quotient or a bounded
   correction to the next row.
-* [RowFill](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowFill.lean) and [RowCover](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowCover.lean)
+* [RowFill](UniformCount/RowFill.lean) and [RowCover](UniformCount/RowCover.lean)
   turn coverage into a short vector zero. Positive blocks of $w$ entries
   advance by at least $w$ pivot units. A negative class can instead cancel
   the initial pivots with a bounded final adjustment. This avoids the
-  lifted phase in dimension one. [RowSize](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowSize.lean)
+  lifted phase in dimension one. [RowSize](UniformCount/RowSize.lean)
   proves the $w^3$ torsion allowance and common-kernel bound.
-  [RowTest](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowTest.lean), [RowDescent](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowDescent.lean)
-  and [RowBudget](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowBudget.lean) pay for all tests and losses.
-  [SecondProjection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SecondProjection.lean) and
-  [PlaneProjection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneProjection.lean) assemble the result.
-* [ClassRelations](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ClassRelations.lean) realizes generators
-  of the integer relation kernel as disjoint arms. [Incidence](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Incidence.lean)
+  [RowTest](UniformCount/RowTest.lean), [RowDescent](UniformCount/RowDescent.lean)
+  and [RowBudget](UniformCount/RowBudget.lean) pay for all tests and losses.
+  [SecondProjection](UniformCount/SecondProjection.lean) and
+  [PlaneProjection](UniformCount/PlaneProjection.lean) assemble the result.
+* [ClassRelations](UniformCount/ClassRelations.lean) realizes generators
+  of the integer relation kernel as disjoint arms. [Incidence](UniformCount/Incidence.lean)
   factors the quotient map through the column lattice. It keeps the
   whole preimage of the marks in unscaled coordinates, including sites
-  outside the $n$-multiples. [PlaneVolume](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneVolume.lean)
+  outside the $n$-multiples. [PlaneVolume](UniformCount/PlaneVolume.lean)
   proves Groups (2) using a basis of the generated lattice.
-  [LatticeRound](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LatticeRound.lean) bounds the integral
+  [LatticeRound](UniformCount/LatticeRound.lean) bounds the integral
   correction by a finite set of possible discrepancies.
-  [SiteFill](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteFill.lean) reserves endpoints and realizes
+  [SiteFill](UniformCount/SiteFill.lean) reserves endpoints and realizes
   each permitted target given a covering pool and two-sided slack.
-* In full rank [ClassSplit](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ClassSplit.lean) discards at
+* In full rank [ClassSplit](UniformCount/ClassSplit.lean) discards at
   most $2m$ exceptions from each concentrated vector class and splits it
-  into at most $(m-1)!$ constant classes. [FullClasses](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FullClasses.lean)
+  into at most $(m-1)!$ constant classes. [FullClasses](UniformCount/FullClasses.lean)
   excludes any remaining diffuse class on a used support.
-  [FullFibre](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FullFibre.lean) proves annihilation on all
-  relations from bounded generators. [UniformSites](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/UniformSites.lean)
+  [FullFibre](UniformCount/FullFibre.lean) proves annihilation on all
+  relations from bounded generators. [UniformSites](UniformCount/UniformSites.lean)
   chooses open representations uniformly on the finite set of sites.
-  [SupportedTransfer](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SupportedTransfer.lean) and
-  [FullTransfer](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FullTransfer.lean) use a finite capacity
+  [SupportedTransfer](UniformCount/SupportedTransfer.lean) and
+  [FullTransfer](UniformCount/FullTransfer.lean) use a finite capacity
   grid and all supports simultaneously. The cutoff is independent of
   the cyclic order and the integer witness.
-* [PlaneLimits](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneLimits.lean) proves quantitative
+* [PlaneLimits](UniformCount/PlaneLimits.lean) proves quantitative
   zero-column and line bounds and the last trivial-intersection deduction.
-  [Survival](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Survival.lean) proves a finite form of Limits (9)
-  with one rounding loss per type. [Allocation](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Allocation.lean)
-  and [FractionalPackets](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FractionalPackets.lean) allocate
+  [Survival](UniformCount/Survival.lean) proves a finite form of Limits (9)
+  with one rounding loss per type. [Allocation](UniformCount/Allocation.lean)
+  and [FractionalPackets](UniformCount/FractionalPackets.lean) allocate
   integer packets from arbitrary feasible fractional demands.
-  [Horizontal](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Horizontal.lean) applies this to the zero
+  [Horizontal](UniformCount/Horizontal.lean) applies this to the zero
   class and every positive-negative pair.
 
 ### The two-row exclusion
@@ -217,7 +217,7 @@ $m,\varepsilon,L,H$. Above it, exclude the following configuration.
   every projected position in $S$ have signed representatives of
   absolute value at most $H$.
 
-The first two conditions come from [Induction.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Induction.lean).
+The first two conditions come from [Induction.lean](UniformCount/Induction.lean).
 The second projection theorem supplies the two rows for any requested
 $L$, since $m$ disjoint vector zeros would give zero or at least $m$
 marks. Its bound $H$ depends only on $m,L,\varepsilon$. The exclusion
@@ -225,24 +225,24 @@ chooses the tolerable loss before seeing that bound.
 
 ### Dimension two and the split
 
-* [PlaneCorrection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneCorrection.lean) constructs a scaled
-  inverse on the column span, including deficient ranks. [PlaneSamples](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneSamples.lean)
-  and [PlaneStage](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneStage.lean) turn comparisons against
+* [PlaneCorrection](UniformCount/PlaneCorrection.lean) constructs a scaled
+  inverse on the column span, including deficient ranks. [PlaneSamples](UniformCount/PlaneSamples.lean)
+  and [PlaneStage](UniformCount/PlaneStage.lean) turn comparisons against
   fixed representatives into exact relations or a bounded correction.
-  [PlanePool](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanePool.lean), [PlaneTest](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneTest.lean)
-  and [PlaneIteration](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneIteration.lean) perform the pool
-  tests and subgroup descent. [PlaneLabels](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneLabels.lean)
+  [PlanePool](UniformCount/PlanePool.lean), [PlaneTest](UniformCount/PlaneTest.lean)
+  and [PlaneIteration](UniformCount/PlaneIteration.lean) perform the pool
+  tests and subgroup descent. [PlaneLabels](UniformCount/PlaneLabels.lean)
   accounts for the positions used by the refinement.
-* [PlanePhases](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanePhases.lean) first tests the vector
+* [PlanePhases](UniformCount/PlanePhases.lean) first tests the vector
   exchanges. If the lifted quotient already has the required mark
   containment, the procedure stops. Otherwise a violating site provides
   the target needed to bound the kernel intersection and start the
-  lifted iteration. [PlaneBudget](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneBudget.lean),
-  [PlaneFixed](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneFixed.lean) and [PlaneUniform](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneUniform.lean)
+  lifted iteration. [PlaneBudget](UniformCount/PlaneBudget.lean),
+  [PlaneFixed](UniformCount/PlaneFixed.lean) and [PlaneUniform](UniformCount/PlaneUniform.lean)
   pay for both phases and pass to real counts uniformly in $q$.
-* [ThirdProjection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ThirdProjection.lean) proves the split.
-  [PlaneReduction](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneReduction.lean) uses the full-rank
-  transfer on the third-row branch. In [Defs](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Defs.lean),
+* [ThirdProjection](UniformCount/ThirdProjection.lean) proves the split.
+  [PlaneReduction](UniformCount/PlaneReduction.lean) uses the full-rank
+  transfer on the third-row branch. In [Defs](UniformCount/Defs.lean),
   `PlanarCase` keeps the length, short-zero, period and survival conditions
   above, takes $L\ge4$ and $\varepsilon L\ge4$, and permits loss $2n/L$.
   The surviving classes have distinct bounded integer pairs $y_i$ and
@@ -253,53 +253,53 @@ chooses the tolerable loss before seeing that bound.
 
 ### Planar limit
 
-[SiteCoordinates](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteCoordinates.lean) and
-[PlanarModel](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarModel.lean) put the lattice of all kernel
+[SiteCoordinates](UniformCount/SiteCoordinates.lean) and
+[PlanarModel](UniformCount/PlanarModel.lean) put the lattice of all kernel
 sites in integer coordinates. They preserve subset incidence, cancellation
 of zero-column sums modulo $K$, and mark containment on the real box.
-[PlanarLines](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarLines.lean) proves the vertical mass
-bound in every basis. [WidthReduction](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/WidthReduction.lean)
+[PlanarLines](UniformCount/PlanarLines.lean) proves the vertical mass
+bound in every basis. [WidthReduction](UniformCount/WidthReduction.lean)
 minimizes the sum of the two widths and tests integral shears.
-[WidthSlices](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/WidthSlices.lean) and [MovingLattice](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/MovingLattice.lean)
+[WidthSlices](UniformCount/WidthSlices.lean) and [MovingLattice](UniformCount/MovingLattice.lean)
 bound the longer width by lifting integer levels inside the contraction.
-[PlanarWidth](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarWidth.lean) applies this to the actual
-quotient, giving (8) with bound $8m/\sigma$. [PlanarTightness](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarTightness.lean)
+[PlanarWidth](UniformCount/PlanarWidth.lean) applies this to the actual
+quotient, giving (8) with bound $8m/\sigma$. [PlanarTightness](UniformCount/PlanarTightness.lean)
 bounds the mass outside radius $R>0$ by the first moment divided by $R$.
 
-[NormalizedCase](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/NormalizedCase.lean) proves that it suffices
+[NormalizedCase](UniformCount/NormalizedCase.lean) proves that it suffices
 to handle the planar configurations above with a bound $C$ on the weighted
 first moment of the new integer columns. For any $C>0$ and prescribed
 lower bound on $L$, the exclusion may choose $L$ before the original
 height bound. The estimate does not require bounded character order.
-[ShortSlices](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ShortSlices.lean) counts partial runs on
-distinct quotient levels. [BoundaryRun](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoundaryRun.lean)
+[ShortSlices](UniformCount/ShortSlices.lean) counts partial runs on
+distinct quotient levels. [BoundaryRun](UniformCount/BoundaryRun.lean)
 proves return to the horizontal subgroup and the pointed-ray contradiction
-given the terminal-color condition. [BoundaryGrowth](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoundaryGrowth.lean)
+given the terminal-color condition. [BoundaryGrowth](UniformCount/BoundaryGrowth.lean)
 proves growth upon restoring the shortened interval and the final
 inequality given the off-line mass bound.
 
-[PlanarGrid](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarGrid.lean) and
-[PlanarSlack](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarSlack.lean) retain finitely many
+[PlanarGrid](UniformCount/PlanarGrid.lean) and
+[PlanarSlack](UniformCount/PlanarSlack.lean) retain finitely many
 positive types and correct the displacement from all lower endpoints
 using two retained columns. The first moment controls that displacement
-uniformly. [PlanarResidual](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarResidual.lean) transfers
-deletion survival to the retained types. [PlanarPackets](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarPackets.lean)
+uniformly. [PlanarResidual](UniformCount/PlanarResidual.lean) transfers
+deletion survival to the retained types. [PlanarPackets](UniformCount/PlanarPackets.lean)
 counts disjoint packets in the original list, including rounding losses.
 
-[PlanarSurvivors](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarSurvivors.lean) derives the mark
-and cost restrictions in every basis. [PlanarExclusion](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarExclusion.lean)
+[PlanarSurvivors](UniformCount/PlanarSurvivors.lean) derives the mark
+and cost restrictions in every basis. [PlanarExclusion](UniformCount/PlanarExclusion.lean)
 straightens a cheap site and reduces to a half-plane. With the longer
-horizontal reach at most one, [PlanarShort](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarShort.lean)
+horizontal reach at most one, [PlanarShort](UniformCount/PlanarShort.lean)
 forces $m=2$ and applies the packet bound. Otherwise
-[PlanarRay](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarRay.lean) forces both reaches above one.
-[FirstLevel](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FirstLevel.lean) confines the height-one
+[PlanarRay](UniformCount/PlanarRay.lean) forces both reaches above one.
+[FirstLevel](UniformCount/FirstLevel.lean) confines the height-one
 off-axis slice to one gap between consecutive integers, even after
-spending the unused cost horizontally. [LevelSpread](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LevelSpread.lean)
+spending the unused cost horizontally. [LevelSpread](UniformCount/LevelSpread.lean)
 uses the two bounding slopes to obtain a wide interval on that level
 and too many marks. These finite estimates suffice for the planar branch.
 
-[PrunedExclusion](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PrunedExclusion.lean) and
-[PlanarClosure](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlanarClosure.lean) finish `NormalizedCase m`
+[PrunedExclusion](UniformCount/PrunedExclusion.lean) and
+[PlanarClosure](UniformCount/PlanarClosure.lean) finish `NormalizedCase m`
 and `PlanarCase m` for every $m\ge2$. The truncation radius, mesh and
 loss denominator are chosen before the height bound.
 
@@ -328,228 +328,228 @@ real representation uses only the first two columns, since the third
 coordinate vanishes. Their integer span has even second coordinate.
 Thus the point is a global site with no supported representation.
 
-[SelectionReduction](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SelectionReduction.lean) organizes the induction by $k$, the number of
+[SelectionReduction](UniformCount/SelectionReduction.lean) organizes the induction by $k$, the number of
 allowed marks. A minimal failure has total weight greater than $3+k$.
-[Selection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Selection.lean) proves `Columns.critical` for every $k\ge1$ and
+[Selection](UniformCount/Selection.lean) proves `Columns.critical` for every $k\ge1$ and
 `Columns.selection` for every $m\ge1$. In particular,
 `Columns.bounded_selection` proves both bounded instances $m=3,4$.
 
 | Allowed marks | Lean proof | Main step |
 | --- | --- | --- |
-| $k=1$ | [OneMark](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/OneMark.lean) | Reflection and determinant descent |
-| $k=2$ | [ThreeZero](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ThreeZero.lean) | Recover a supported zero modulo three |
-| $k=3$ | [SixExclusion](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SixExclusion.lean) | Two lattice layers and a short progression of marks |
-| $k=4$ | [FourMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FourMarks.lean) | A short step on a diagonal, using the smaller cases |
-| $k\ge5$ | [EightDirections](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EightDirections.lean) | The weight exceeds the eight-direction bound |
+| $k=1$ | [OneMark](UniformCount/OneMark.lean) | Reflection and determinant descent |
+| $k=2$ | [ThreeZero](UniformCount/ThreeZero.lean) | Recover a supported zero modulo three |
+| $k=3$ | [SixExclusion](UniformCount/SixExclusion.lean) | Two lattice layers and a short progression of marks |
+| $k=4$ | [FourMarks](UniformCount/FourMarks.lean) | A short step on a diagonal, using the smaller cases |
+| $k\ge5$ | [EightDirections](UniformCount/EightDirections.lean) | The weight exceeds the eight-direction bound |
 
 ### Support and polynomial moments
 
-[MomentCarry](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/MomentCarry.lean) and [SupportedMoment](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SupportedMoment.lean)
+[MomentCarry](UniformCount/MomentCarry.lean) and [SupportedMoment](UniformCount/SupportedMoment.lean)
 use signed binomial coefficients and a large prime avoiding the orders
 of the finitely many relevant site classes modulo their support lattices.
-[SelectionWitness](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SelectionWitness.lean) proves selection at $m=1$. [SelectionMinimal](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SelectionMinimal.lean) and
-[ConeMix](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ConeMix.lean) prove aperiodicity, survival after
+[SelectionWitness](UniformCount/SelectionWitness.lean) proves selection at $m=1$. [SelectionMinimal](UniformCount/SelectionMinimal.lean) and
+[ConeMix](UniformCount/ConeMix.lean) prove aperiodicity, survival after
 removing a unit and the lower cost bound on all representations of a
-supported site. [ParityEnergy](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ParityEnergy.lean) and
-[ParityCompression](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ParityCompression.lean) discretize the
+supported site. [ParityEnergy](UniformCount/ParityEnergy.lean) and
+[ParityCompression](UniformCount/ParityCompression.lean) discretize the
 weights, minimize integer energy by halving and averaging, then merge
 equal particles. The pullback preserves the real site without increasing
 cost. It makes no assertion about the support of an integer witness.
 
-[ShortSupport](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ShortSupport.lean) lifts short zeros modulo
-a sufficiently large prime on their actual support. [SupportCaps](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SupportCaps.lean)
+[ShortSupport](UniformCount/ShortSupport.lean) lifts short zeros modulo
+a sufficiently large prime on their actual support. [SupportCaps](UniformCount/SupportCaps.lean)
 bounds the mass of a line by one and a plane by three in the absence
-of such a selection. [SelectionPlane](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SelectionPlane.lean)
+of such a selection. [SelectionPlane](UniformCount/SelectionPlane.lean)
 uses the short planar selection and induction on the number of allowed
 marks. The base case follows from the supported moment theorem.
 
 ### The eight-direction bound
 
-[Available](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Available.lean) composes the real and integral
+[Available](UniformCount/Available.lean) composes the real and integral
 representations needed to pull a supported selection back to the
-original list. [HullTransfer](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullTransfer.lean) proves
+original list. [HullTransfer](UniformCount/HullTransfer.lean) proves
 that this property persists under limits of the weights and under a
-transfer to a point of the convex hull with zero. [HullMinimum](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullMinimum.lean)
+transfer to a point of the convex hull with zero. [HullMinimum](UniformCount/HullMinimum.lean)
 minimizes the weighted sum of squared lengths on a compact set.
-[HullSupport](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullSupport.lean) restricts to positive weights.
+[HullSupport](UniformCount/HullSupport.lean) restricts to positive weights.
 Strict convexity forces each available point of the hull to be a vertex.
 Here availability means that a nonnegative real representation has
 positive entries on the support of an integer representation.
 
-[RayParity](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RayParity.lean) takes parities in the lattice
-generated by the current list, including on a plane. [HullVertex](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullVertex.lean)
+[RayParity](UniformCount/RayParity.lean) takes parities in the lattice
+generated by the current list, including on a plane. [HullVertex](UniformCount/HullVertex.lean)
 excludes a midpoint if its positive coefficients allow a representation
-on the whole cone. [HullPlanes](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullPlanes.lean) bounds
-each plane by three columns. [OddPlane](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/OddPlane.lean)
+on the whole cone. [HullPlanes](UniformCount/HullPlanes.lean) bounds
+each plane by three columns. [OddPlane](UniformCount/OddPlane.lean)
 shows that if two columns share a nonzero parity then their plane has
 at most two odd columns.
 
-[HullSector](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullSector.lean) uses descent on an integral
-minor to find new parity classes between two rays. [ParitySlots](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ParitySlots.lean)
+[HullSector](UniformCount/HullSector.lean) uses descent on an integral
+minor to find new parity classes between two rays. [ParitySlots](UniformCount/ParitySlots.lean)
 associates each repeated parity with a missing nonzero parity.
-[SlotCount](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SlotCount.lean) proves that different classes
+[SlotCount](UniformCount/SlotCount.lean) proves that different classes
 cannot use the same missing parity and that a class of three needs
 two missing parities. Counting the used and missing parities
 bounds the list by eight. Equality requires an even column.
-[PlaneParity](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneParity.lean) proves that equality also
-requires a repeated parity. Thus in [HalfSite](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HalfSite.lean)
+[PlaneParity](UniformCount/PlaneParity.lean) proves that equality also
+requires a repeated parity. Thus in [HalfSite](UniformCount/HalfSite.lean)
 a minimizing list of mass above seven has an unsupported lattice point
 formed by one or two counts of $1/2$.
 
-[EightDirections](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EightDirections.lean) proves
+[EightDirections](UniformCount/EightDirections.lean) proves
 `Columns.critical_five` since weight above $3+k$ exceeds eight for
 $k\ge5$. It also transfers a failure to rational weights on the same
-active list. [BoundedSelection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoundedSelection.lean)
+active list. [BoundedSelection](UniformCount/BoundedSelection.lean)
 gives an equivalent formulation on these bounded lists.
-[ShortRound](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ShortRound.lean) and [ShortTransfer](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ShortTransfer.lean)
+[ShortRound](UniformCount/ShortRound.lean) and [ShortTransfer](UniformCount/ShortTransfer.lean)
 turn the short supported site into a short vector zero in bounded
-full-rank charts. [PlaneReduction](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PlaneReduction.lean)
+full-rank charts. [PlaneReduction](UniformCount/PlaneReduction.lean)
 therefore gives `PlaneCase m` for $m\ge6$ independently of the smaller cases.
 
 ### One and four allowed marks
 
-**The eight-column case.** [TriangleForm](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/TriangleForm.lean) puts three coplanar columns
-in the form $U,V,W=rU+V$ with $0<r\le1$. [PrimitiveRays](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PrimitiveRays.lean), [RayRectangle](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RayRectangle.lean)
-and [SevenSteps](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SevenSteps.lean) count parities using the first lattice step on each
+**The eight-column case.** [TriangleForm](UniformCount/TriangleForm.lean) puts three coplanar columns
+in the form $U,V,W=rU+V$ with $0<r\le1$. [PrimitiveRays](UniformCount/PrimitiveRays.lean), [RayRectangle](UniformCount/RayRectangle.lean)
+and [SevenSteps](UniformCount/SevenSteps.lean) count parities using the first lattice step on each
 ray. Eight columns force a diagonal $W$ whose first step is at most
-half of $W$. [DiagonalShift](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/DiagonalShift.lean) deletes portions of total weight at most
+half of $W$. [DiagonalShift](UniformCount/DiagonalShift.lean) deletes portions of total weight at most
 one. If both outer columns have pair sums above one with $W$, every
 surviving site can absorb the short step. Aperiodicity makes its mark
-zero in every representation, while $W$ itself is supported. [FourMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FourMarks.lean)
+zero in every representation, while $W$ itself is supported. [FourMarks](UniformCount/FourMarks.lean)
 applies this contradiction when total weight exceeds seven. The
 smaller cases supply survival after compression.
 
-**One allowed mark.** [AxisDeletion](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisDeletion.lean) and [UniqueFace](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/UniqueFace.lean) show that a plane
+**One allowed mark.** [AxisDeletion](UniformCount/AxisDeletion.lean) and [UniqueFace](UniformCount/UniqueFace.lean) show that a plane
 contains at most one supported site realized entirely on that plane.
-[OpenCounts](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/OpenCounts.lean) separates the open count box from a fiber. [FaceIncidence](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceIncidence.lean),
-[FaceMoment](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceMoment.lean) and [InteriorSite](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/InteriorSite.lean) then give a site with all counts positive.
-[FourRows](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FourRows.lean), [RowEquality](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RowEquality.lean) and [FourPoint](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FourPoint.lean) prove the inequality and equality
+[OpenCounts](UniformCount/OpenCounts.lean) separates the open count box from a fiber. [FaceIncidence](UniformCount/FaceIncidence.lean),
+[FaceMoment](UniformCount/FaceMoment.lean) and [InteriorSite](UniformCount/InteriorSite.lean) then give a site with all counts positive.
+[FourRows](UniformCount/FourRows.lean), [RowEquality](UniformCount/RowEquality.lean) and [FourPoint](UniformCount/FourPoint.lean) prove the inequality and equality
 cases needed for [four-point reflection](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/three-colors/saturation.md).
-[SiteFrame](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteFrame.lean), [SiteRelation](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteRelation.lean), [SiteDescent](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteDescent.lean) and [SiteResidues](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteResidues.lean) use a frame
+[SiteFrame](UniformCount/SiteFrame.lean), [SiteRelation](UniformCount/SiteRelation.lean), [SiteDescent](UniformCount/SiteDescent.lean) and [SiteResidues](UniformCount/SiteResidues.lean) use a frame
 of site differences minimizing the absolute determinant. A nontrivial
-prime relation would give a smaller determinant. [OneMark](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/OneMark.lean) concludes
+prime relation would give a smaller determinant. [OneMark](UniformCount/OneMark.lean) concludes
 that the interior site is an integer combination of differences.
-A constant mark would therefore be zero. [SecondCount](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SecondCount.lean) transfers the
+A constant mark would therefore be zero. [SecondCount](UniformCount/SecondCount.lean) transfers the
 result to the uniform count at $m=2$ and the Davenport bound at $q=2$.
 
 ### Reducing two and three marks to lattice characters
 
-[BoundarySites](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoundarySites.lean) excludes four distinct
-boundary sites. [IntegralReflection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/IntegralReflection.lean) handles any four sites whose sum
-is even in the generated lattice, including repeated inputs. [SiteLabels](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SiteLabels.lean)
+[BoundarySites](UniformCount/BoundarySites.lean) excludes four distinct
+boundary sites. [IntegralReflection](UniformCount/IntegralReflection.lean) handles any four sites whose sum
+is even in the generated lattice, including repeated inputs. [SiteLabels](UniformCount/SiteLabels.lean)
 halves any nonzero discrepancy from an affine label using this
-reflection. [LabelMoment](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LabelMoment.lean) applies the degree-two moment to a binary
-label. [BinaryMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BinaryMarks.lean) forces a pair of opposite marks of order three.
-[OrderThree](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/OrderThree.lean) uses saturation to extend the reduced character to the
+reflection. [LabelMoment](UniformCount/LabelMoment.lean) applies the degree-two moment to a binary
+label. [BinaryMarks](UniformCount/BinaryMarks.lean) forces a pair of opposite marks of order three.
+[OrderThree](UniformCount/OrderThree.lean) uses saturation to extend the reduced character to the
 whole lattice modulo three. The two-mark case thus reduces to the
 [supported zero problem](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/supported/README.md).
-At three allowed marks, [ThreeMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ThreeMarks.lean) proves descent to the lattice by
+At three allowed marks, [ThreeMarks](UniformCount/ThreeMarks.lean) proves descent to the lattice by
 deleting the outer rays of a facet carrying the exceptional mark.
 
-**Prime moduli.** [MomentCarry](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/MomentCarry.lean) and [PrimeSite](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PrimeSite.lean) use signed binomial
+**Prime moduli.** [MomentCarry](UniformCount/MomentCarry.lean) and [PrimeSite](UniformCount/PrimeSite.lean) use signed binomial
 coefficients to detect division by a prime power. They yield a global
 selection for prime marks in every dimension. If it has no supported
-representation in a minimal failure, [PrimeFace](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/PrimeFace.lean) confines its real
+representation in a minimal failure, [PrimeFace](UniformCount/PrimeFace.lean) confines its real
 support to a plane. The lattice generated there has at most two
 generators among the selected columns. Division by the prime fails
 only if a pair is dependent modulo the prime in the full lattice.
-[BoundedSelection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/BoundedSelection.lean) collects these necessary conditions and proves the
+[BoundedSelection](UniformCount/BoundedSelection.lean) collects these necessary conditions and proves the
 equivalence with the unrestricted supported selection family.
 
 ### From a global site to a supported site
 
 A global site of cost at most one has $\sum_i t_i\le1$. For the
-two- and three-mark failures, [CheapMark](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CheapMark.lean) and [CheapDiagonal](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CheapDiagonal.lean) use
+two- and three-mark failures, [CheapMark](UniformCount/CheapMark.lean) and [CheapDiagonal](UniformCount/CheapDiagonal.lean) use
 survival and aperiodicity to show that such a site has mark zero.
-[AxisBasis](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisBasis.lean) and [AxisCoordinates](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisCoordinates.lean) project along its direction.
-[AxisReserve](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisReserve.lean) reserves a step on that axis. The remaining planar
-weights and widths allow [CenterOpen](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CenterOpen.lean) to find a mark outside $A$,
-and [AxisLift](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisLift.lean) lifts the planar counts. This proves `Few.no_cheap`
-in [AxisExclude](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AxisExclude.lean).
+[AxisBasis](UniformCount/AxisBasis.lean) and [AxisCoordinates](UniformCount/AxisCoordinates.lean) project along its direction.
+[AxisReserve](UniformCount/AxisReserve.lean) reserves a step on that axis. The remaining planar
+weights and widths allow [CenterOpen](UniformCount/CenterOpen.lean) to find a mark outside $A$,
+and [AxisLift](UniformCount/AxisLift.lean) lifts the planar counts. This proves `Few.no_cheap`
+in [AxisExclude](UniformCount/AxisExclude.lean).
 
 The next minimization works in the lattice generated by the columns.
-It can now use **every** lattice point in their convex hull with zero. [HullCharge](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/HullCharge.lean) and
-[GlobalMinimum](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/GlobalMinimum.lean) keep track of how much weight can move onto a face.
-[Compressed](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Compressed.lean) gives real pullbacks, and [SolidPairs](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SolidPairs.lean) bounds the new
+It can now use **every** lattice point in their convex hull with zero. [HullCharge](UniformCount/HullCharge.lean) and
+[GlobalMinimum](UniformCount/GlobalMinimum.lean) keep track of how much weight can move onto a face.
+[Compressed](UniformCount/Compressed.lean) gives real pullbacks, and [SolidPairs](UniformCount/SolidPairs.lean) bounds the new
 list by seven columns. Its convex hull with zero contains no
 lattice points other than the vertices.
 
 Suppose a global site in the new box has a mark outside $A$.
-[CompressedCut](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CompressedCut.lean) and [FaceComparison](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceComparison.lean) confine its pullback to a face.
+[CompressedCut](UniformCount/CompressedCut.lean) and [FaceComparison](UniformCount/FaceComparison.lean) confine its pullback to a face.
 The compressed face has columns $p,r,x=p+r$, and the exceptional
 site is $x$. Each of $p,r$ has combined weight above one with $x$.
-[FaceAxes](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceAxes.lean), [FaceCrossing](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceCrossing.lean) and [FaceIntegral](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FaceIntegral.lean) compare the two faces.
+[FaceAxes](UniformCount/FaceAxes.lean), [FaceCrossing](UniformCount/FaceCrossing.lean) and [FaceIntegral](UniformCount/FaceIntegral.lean) compare the two faces.
 After interchanging the axes if necessary, the coordinates have the form
 
 ```math
 p=(1,\beta),\qquad r=(0,\eta),\qquad \eta>0,\qquad \beta+2\eta\le1.
 ```
 
-[AlignedMass](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AlignedMass.lean) bounds the total original weight on the face by two.
+[AlignedMass](UniformCount/AlignedMass.lean) bounds the total original weight on the face by two.
 With three allowed marks, the compressed mass exceeds six and each
 of at most seven weights is below one. Thus every triple has mass
-above two, contradicting the face bound. [FullSites](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/FullSites.lean) concludes that
+above two, contradicting the face bound. [FullSites](UniformCount/FullSites.lean) concludes that
 all global sites are trapped in $A$ and exactly seven columns remain.
 
 With two allowed marks the group has already been reduced to $C_3$.
-The prime-order theorem finds a global zero. [AlignedCharge](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AlignedCharge.lean) shows
+The prime-order theorem finds a global zero. [AlignedCharge](UniformCount/AlignedCharge.lean) shows
 that the mass on the shorter ray is bounded by the original mass on
-that ray. Its second estimate lets [AlignedProjection](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AlignedProjection.lean) reserve the
+that ray. Its second estimate lets [AlignedProjection](UniformCount/AlignedProjection.lean) reserve the
 zero diagonal while keeping the vertical weight on the shorter vector.
-[AlignedZero](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/AlignedZero.lean) applies the planar argument to rule out the exceptional
-face. This gives `Columns.critical_two` in [ThreeZero](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ThreeZero.lean).
+[AlignedZero](UniformCount/AlignedZero.lean) applies the planar argument to rule out the exceptional
+face. This gives `Columns.critical_two` in [ThreeZero](UniformCount/ThreeZero.lean).
 
 ### Three marks and the eight-vertex hull
 
-[EmptyHull](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EmptyHull.lean) includes the origin with the seven compressed columns.
-[MaxVolume](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/MaxVolume.lean) chooses a tetrahedron of maximum absolute determinant.
-[Barycentric](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Barycentric.lean) and [TetraGrid](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/TetraGrid.lean) describe lattice points by their
+[EmptyHull](UniformCount/EmptyHull.lean) includes the origin with the seven compressed columns.
+[MaxVolume](UniformCount/MaxVolume.lean) chooses a tetrahedron of maximum absolute determinant.
+[Barycentric](UniformCount/Barycentric.lean) and [TetraGrid](UniformCount/TetraGrid.lean) describe lattice points by their
 barycentric numerators modulo the determinant $D$. Each nonzero
 residue row has four positive entries summing to $2D$.
-[ScarfRows](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ScarfRows.lean) and [White](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/White.lean) compare the rows to obtain a pair of
+[ScarfRows](UniformCount/ScarfRows.lean) and [White](UniformCount/White.lean) compare the rows to obtain a pair of
 coordinates whose sum is integral on the lattice. The residue-table
 argument follows Scarf's proof in [Haase, Nill and Paffenholz,
 *A Course on Lattice Polytopes*, §6, Theorems 6.33–6.34](https://www2.mathematik.tu-darmstadt.de/~paffenholz/daten/preprints/20260324_Lattice_Polytopes.pdf#page=145).
 
-[SevenParity](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SevenParity.lean) rules out a maximal tetrahedron generating the entire
-lattice. [TetraSquare](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/TetraSquare.lean) and [WidthOne](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/WidthOne.lean) exclude vertices outside the
+[SevenParity](UniformCount/SevenParity.lean) rules out a maximal tetrahedron generating the entire
+lattice. [TetraSquare](UniformCount/TetraSquare.lean) and [WidthOne](UniformCount/WidthOne.lean) exclude vertices outside the
 two consecutive levels of the integral coordinate sum. This proves
 the needed eight-vertex case of Howe's width-one theorem in Lean.
-[Layers](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/Layers.lean), [LayerSquare](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LayerSquare.lean) and [LayerBasis](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/LayerBasis.lean) show that each level consists
+[Layers](UniformCount/Layers.lean), [LayerSquare](UniformCount/LayerSquare.lean) and [LayerBasis](UniformCount/LayerBasis.lean) show that each level consists
 of four vertices of a unimodular parallelogram. In the coordinates
-of [TwoLayers](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/TwoLayers.lean) and [NormalBox](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/NormalBox.lean), the lower columns are
+of [TwoLayers](UniformCount/TwoLayers.lean) and [NormalBox](UniformCount/NormalBox.lean), the lower columns are
 $e_1,e_2,e_1+e_2$ at height zero. The upper columns are
 $0,a,b,a+b$ at height one, with $\det(a,b)=1$ in the plane.
 
-[SliceBounds](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SliceBounds.lean) slightly decreases the weights while preserving total
-mass above six. [RoofStrips](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/RoofStrips.lean) takes unit counts on each of two
-opposite edges to construct intervals at height two. [EdgeBox](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EdgeBox.lean) and
-[EdgeMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EdgeMarks.lean) use [CenterVariation](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/CenterVariation.lean) to obtain two different starting
-marks for each nonzero edge difference. [ProgressionMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ProgressionMarks.lean) shows
+[SliceBounds](UniformCount/SliceBounds.lean) slightly decreases the weights while preserving total
+mass above six. [RoofStrips](UniformCount/RoofStrips.lean) takes unit counts on each of two
+opposite edges to construct intervals at height two. [EdgeBox](UniformCount/EdgeBox.lean) and
+[EdgeMarks](UniformCount/EdgeMarks.lean) use [CenterVariation](UniformCount/CenterVariation.lean) to obtain two different starting
+marks for each nonzero edge difference. [ProgressionMarks](UniformCount/ProgressionMarks.lean) shows
 that the three permitted values form an arithmetic progression
 whose step has nonzero double.
 
 For step order above six, a discrepancy in the reflection identities
 for labels $0,1,2$ is a multiple of the order and has absolute value
 at most six. Thus it vanishes, and the labels lift to an affine
-functional $P$ after multiplication by a common denominator $D$. [TripleLabel](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/TripleLabel.lean) uses the cubic
+functional $P$ after multiplication by a common denominator $D$. [TripleLabel](UniformCount/TripleLabel.lean) uses the cubic
 $P(P-D)(P-2D)$. It vanishes at every supported site, so the moment
 theorem forces it to vanish at the origin too. The origin would
 then have an allowed mark, contradicting $0\notin A$.
 
-For the remaining orders, [ShortOrder](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/ShortOrder.lean) restricts the character to the cyclic
+For the remaining orders, [ShortOrder](UniformCount/ShortOrder.lean) restricts the character to the cyclic
 subgroup generated by the step. Orders one and two cannot give three
 distinct progression terms. At order three the set would have a nonzero
-period. At order five the prime-order theorem applies. At even order [EvenMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/EvenMarks.lean) doubles the odd columns and halves
+period. At order five the prime-order theorem applies. At even order [EvenMarks](UniformCount/EvenMarks.lean) doubles the odd columns and halves
 their weights. At most four columns are odd, so the new mass exceeds
-four and at least two allowed marks must be even. [SixMarks](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SixMarks.lean) rules
+four and at least two allowed marks must be even. [SixMarks](UniformCount/SixMarks.lean) rules
 out order four and leaves only $\{2,3,4\}$ at order six.
 
-Finally [DiagonalGrid](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/DiagonalGrid.lean) and [DiagonalBox](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/DiagonalBox.lean) work in the index-two
+Finally [DiagonalGrid](UniformCount/DiagonalGrid.lean) and [DiagonalBox](UniformCount/DiagonalBox.lean) work in the index-two
 horizontal lattice. A translate at height two in its odd coset has
 two distinct marks by the planar variation theorem. Both must be
 the unique odd allowed value, three. This contradiction proves
-`Columns.critical_three` in [SixExclusion](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/UniformCount/SixExclusion.lean).
+`Columns.critical_three` in [SixExclusion](UniformCount/SixExclusion.lean).
 
 ## Verification
 
@@ -565,15 +565,15 @@ lake env lean CheckStatements.lean
 ```
 
 The only build warnings are the 40 deliberate proof placeholders in
-[Challenge.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/Challenge.lean). [CheckSignatures.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/CheckSignatures.lean) loads the two modules in
+[Challenge.lean](Challenge.lean). [CheckSignatures.lean](CheckSignatures.lean) loads the two modules in
 separate environments, compares all 40 theorem types and eight
 definition bodies, and rejects any solution importing the challenge.
-[CheckAxioms.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/CheckAxioms.lean) reports exactly `propext`, `Classical.choice` and
+[CheckAxioms.lean](CheckAxioms.lean) reports exactly `propext`, `Classical.choice` and
 `Quot.sound` for each theorem. The Palomar v0.4 metadata in
-[formalization.yaml](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/formalization.yaml) lists the same 40 declarations as [comparator.json](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/comparator.json),
+[formalization.yaml](formalization.yaml) lists the same 40 declarations as [comparator.json](comparator.json),
 which has `definition_names` empty and `enable_nanoda` set to true.
 
-[CheckStatements.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/CheckStatements.lean) runs in a separate process importing only the
+[CheckStatements.lean](CheckStatements.lean) runs in a separate process importing only the
 challenge and Mathlib. It checks Theorem 2 against the expanded
 exact-sequence statement and checks Theorem 1 against the two uniform
 inequalities. It proves that the count is equivalent to a bound on
@@ -605,7 +605,7 @@ JSON
 lake env nanoda_bin .lake/nanoda.json
 ```
 
-For the extended check, [ListTheorems.lean](https://github.com/manthedan/lonely-runner/blob/formalize-uniform-count/uniform-count/lean/ListTheorems.lean) prints the theorem names
+For the extended check, [ListTheorems.lean](ListTheorems.lean) prints the theorem names
 in `Solution` and the proof library, including generated equation lemmas.
 Repeat the export and kernel check with this larger list.
 
@@ -635,3 +635,14 @@ The extended export also passed Lean's default and paranoid kernels,
 `lean4lean`, `nanoda`, `con-leche` and `con-ron`. These extra replays
 ran on the local export files without Bubblewrap because the host
 denied loopback setup.
+
+## License and provenance
+
+The [MIT license](LICENSE) covers this package’s code, build configuration
+and documentation, including this README. The separately hosted papers
+are outside this grant.
+
+The Lean sources and [comparator configuration](comparator.json) match
+the [original formalization](https://github.com/manthedan/lonely-runner/tree/6bc5ae8cf473b757ce0b39c4cb521042480d8260/uniform-count/lean).
+The [project metadata](formalization.yaml) also identifies the earlier
+rank-three proofs adapted here.
