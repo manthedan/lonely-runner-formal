@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or build on these formalizations, please cite this repository as below."
+title: "Lonely Runner & Additive Combinatorics — Lean 4 Formalizations"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: "MIT"
+repository-code: "https://github.com/manthedan/lonely-runner-formal"
+authors:
+  - family-names: Dubats
+    given-names: Daniel
+abstract: >-
+  Machine-checked Lean 4.37.0 / Mathlib formalizations (913 Lean module files,
+  ~120,400 lines, zero sorry, standard axioms [propext, Classical.choice,
+  Quot.sound]) across seven self-contained Lake packages accompanying
+  https://github.com/manthedan/lonely-runner: (1) gain55 — an unconditional
+  5.5% gain (> 211/(400n) clearance on measure > 10^-14) in the Lonely Runner
+  problem for all n >= 2; (2) interval-cubes — quantitative supersaturation and
+  2N/3 + O(1) density bound for proper three-cubes in an interval
+  (Eberhard-Pohoata / Meng Conjecture 1); (3) rank-three — uniform large-cofactor
+  rank-three Davenport constant D(C_p^2 + C_{pq}) = pq + 2p - 2; (4) odd-cubes
+  and (5) even-cubes — primitive cube-free density bounds and Kourovka 20.17
+  liminf gamma(S_n)/n = liminf gamma(A_n)/n = 1/6; (6) coprime-thirds — exact
+  maxima, classification, and stability for coprime-sum-free sets at orders
+  divisible by 2 or 3 (Eberhard-Mellon 1.2 / Remark 5.5) and exact gamma(A_n)
+  families; and (7) uniform-count — unconditional uniform rank-three Davenport
+  asymptotic D(C_n^2 + C_{nq}) = nq + 2n - 2 + o(n) over all cofactors q >= 1
+  and the uniform exact-sequence kernel-sum theorem.
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Lonely Runner Conjecture
+  - additive combinatorics
+  - Davenport constant
+  - normal covering number
+  - Kourovka Notebook
