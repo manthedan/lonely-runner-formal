@@ -35,13 +35,14 @@ lake env lean --run CheckSignatures.lean
 lake env lean CheckAxioms.lean
 ```
 
-The signature check imports the two modules into separate environments,
-checks the absence of the challenge from the solution's imports, and
-compares the universe parameters, elaborated types and definition bodies.
-It checks the generated match helper as well. Its name may trigger a
-linter warning in the axiom report. The four intentional proof placeholders
-are confined to the challenge. [comparator.json](comparator.json) lists
-the four theorems, the five definitions and the permitted axioms.
+Comparator compares the four theorems listed in [comparator.json](comparator.json).
+The configuration selects no definitions (`definition_names: []`).
+The separate [signature check](CheckSignatures.lean) loads the two modules
+in separate environments and verifies that the solution does not import the
+challenge. It compares universe parameters, elaborated types and the bodies
+of all five definitions. It also checks the generated match helper, whose
+name may trigger a linter warning in the axiom report. The four intentional
+proof placeholders are confined to the challenge.
 
 ### Independent kernel check
 

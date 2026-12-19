@@ -29,7 +29,13 @@ sources:
     location: https://arxiv.org/abs/1303.3539
     relationship: adapts
     note: The proof for finite abelian groups adapts the repository's OddCubes modules.
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/4de72981cc61336e75d68dba7a04f70fc8a27c6a/odd-cubes/lean
+    relationship: adapts
+    note: >-
+      IntervalCubes.Kneser adapts the OddCubes.Kneser proof of Kneser's
+      addition theorem for finite abelian groups, including the induction
+      on sumset size and the final step of thickening both summands.
 status:
   scope: >-
     All three challenge theorems are unconditional. The example gives

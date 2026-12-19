@@ -43,6 +43,15 @@ all n² pairs and the allowed density deficit. Only the conclusion about
 symmetric difference needs a fixed bound K on q in the fifth row.
 The proof works with N = 0 under the separate condition n > 3.
 
+For `imprimitive_criterion`, assume the gcd of all cycle lengths is 1,
+counting each fixed point as a cycle of length 1. Partition the lengths,
+keeping all multiplicities, into at least two nonempty cells and fewer
+cells than cycles. Let g be the gcd of the cell sums. A grouping qualifies
+if, in each cell of sum s, s/g divides every cycle length in that cell.
+The permutation lies in a transitive imprimitive subgroup exactly when
+such a grouping exists. Each qualifying grouping gives a full block
+stabilizer containing the permutation, with blocks of size g.
+
 The normal covering number minimizes the number of proper subgroups
 whose conjugates inside the alternating group cover it. The degree
 threshold may depend on q. `PrimitiveTypes` concerns primitive groups of

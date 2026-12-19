@@ -4,8 +4,10 @@ project:
   description: >-
     Exact maximum sizes and all maximizers in cyclic groups of even order
     or order divisible by three, sparse stability for odd multiples of
-    three, the imprimitive cycle criterion, and two eventual formulas
-    for the normal covering number of the alternating group.
+    three, and the imprimitive cycle criterion. Assuming the primitive
+    subgroup classification PrimitiveTypes for two and three cycles, we
+    also prove two eventual formulas for the normal covering number of
+    the alternating group.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT

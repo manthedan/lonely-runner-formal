@@ -23,10 +23,11 @@ lake env lean CheckAxioms.lean
 ```
 
 Only the three challenge placeholders give expected warnings.
-The signature checker imports the two modules in separate environments
-because they use the same public names. It checks the declarations in
-[comparator.json](comparator.json), universe parameters, elaborated types
-and definition bodies. The axiom report covers all six listed declarations.
+[comparator.json](comparator.json) selects three theorems and no definitions.
+The separate [signature check](CheckSignatures.lean) imports the two modules
+in separate environments because they use the same public names. It compares
+universe parameters, elaborated types and the bodies of the three definitions
+(`cubes`, `excess` and `record`). The axiom report covers all six declarations.
 
 ## Reading the proof
 

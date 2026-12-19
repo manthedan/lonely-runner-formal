@@ -9,6 +9,19 @@ It states [Eberhard and Mellon, Lemma 3.2, cases 6–10](https://arxiv.org/pdf/2
 for primitive subgroups in degrees above 36. The classification itself
 is outside this development.
 
+## Which triples count?
+
+Let A be a subset of {1, …, n−1} closed under reflection x ↦ n−x. We count
+ordered triples (x, y, z) from A, allowing repetitions. The ordinary integer
+sums x+y, x+z, y+z and x+y+z must all lie in A, and no prime dividing n
+may divide all three entries.
+
+For every fixed ε > 0 there is a constant δ > 0 such that, for all
+sufficiently large odd n, every such A of size at least (2/3 + ε)n
+contains at least δn³ qualifying triples. The threshold is sharp. For
+every positive multiple n of three, the nonmultiples of three in
+{1, …, n−1} form a symmetric set of size 2n/3 with no qualifying triples.
+
 ## Build and check
 
 Use Lean and Mathlib v4.37.0 in this directory. On a fresh checkout with

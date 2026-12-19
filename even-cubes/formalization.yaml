@@ -3,9 +3,12 @@ version: v0.4
 project:
   name: Primitive cubes at even orders and the remaining lower limit for alternating groups
   description: >-
-    Uniform supersaturation for primitive cubes in symmetric sets at even
-    orders, sharp examples at multiples of three, and the lower limit of
-    the normal covering ratio for alternating groups along even degrees.
+    We prove uniform supersaturation for primitive cubes in symmetric sets
+    at even orders and give sharp examples at multiples of three. For every
+    ε > 0, the normal covering ratio γ(Aₙ)/n is at most 1/6 + ε for
+    arbitrarily large even degrees n, unconditionally. Assuming the
+    primitive four-cycle classification PrimitiveFourCycleTypes, we prove
+    that the lower limit of γ(Aₙ)/n along even degrees is 1/6.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
