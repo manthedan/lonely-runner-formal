@@ -10,9 +10,9 @@ authors:
   - family-names: Dubats
     given-names: Daniel
 abstract: >-
-  Machine-checked Lean 4.37.0 / Mathlib formalizations (913 Lean module files,
-  ~120,400 lines, zero sorry, standard axioms [propext, Classical.choice,
-  Quot.sound]) across seven self-contained Lake packages accompanying
+  Machine-checked Lean 4.37.0 / Mathlib formalizations (924 Lean module files,
+  122,355 lines, zero sorry in solutions, standard axioms [propext, Classical.choice,
+  Quot.sound]) across eight self-contained Lake packages accompanying
   https://github.com/manthedan/lonely-runner: (1) gain55 — an unconditional
   5.5% gain (> 211/(400n) clearance on measure > 10^-14) in the Lonely Runner
   problem for all n >= 2; (2) interval-cubes — quantitative supersaturation and
@@ -23,9 +23,11 @@ abstract: >-
   liminf gamma(S_n)/n = liminf gamma(A_n)/n = 1/6; (6) coprime-thirds — exact
   maxima, classification, and stability for coprime-sum-free sets at orders
   divisible by 2 or 3 (Eberhard-Mellon 1.2 / Remark 5.5) and exact gamma(A_n)
-  families; and (7) uniform-count — unconditional uniform rank-three Davenport
+  families; (7) uniform-count — unconditional uniform rank-three Davenport
   asymptotic D(C_n^2 + C_{nq}) = nq + 2n - 2 + o(n) over all cofactors q >= 1
-  and the uniform exact-sequence kernel-sum theorem.
+  and the uniform exact-sequence kernel-sum theorem; and (8) defect-shifts — half-integer
+  shifted Lonely Runner counterexample with clearance 3/22, the One-Defect Fold,
+  collision-count minimality and residue bounds for one or two displacements.
 keywords:
   - Lean 4
   - Mathlib

@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture
+  description: >-
+    For a nonempty finite set V of k positive integer speeds and a start α, let
+    L(V;α) be the maximum over times t of the least distance from v·t + α_v
+    to the nearest integer. The Lonely Runner Conjecture is L(V;0) ≥ 1/(k+1).
+    This project formalizes selected results of the cited preprint on
+    starts with entries 0 and 1/2 and on starts with one or two displaced
+    runners. The half-integer start {2,3,4,6} on {1,2,3,4,6,9} has value
+    3/22 < 1/7, while L(V;0) = 1/5. For half-integer β, the one-defect fold
+    L(V;β+a·e_u) ≥ max(min(L(V;β), 1/2−‖a‖), min(L(V;β+e_u/2), ‖a‖))
+    ≥ min(1/4, L(V;β), L(V;β+e_u/2)) holds, and moving two runners
+    by 1/12 at speeds 1 and 3 on {1,2,3,5} gives 17/72, below all four adjacent half-start values. A start is reflection-symmetric
+    about a time s exactly when 2(α + s·v) is integral. The half-coset dictionary characterizes
+    clearance thresholds by pairwise inequalities on integers of prescribed parity. Translating cosets of finite subgroups of distinct orders of
+    the circle to the identity does not enlarge their union, the collision
+    count k_eff is least at the zero start, and L ≥ 1/(2·k_eff). For the infinite families in which the
+    speeds represent each nonzero residue modulo k+1 once, then
+    L ≥ 1/(k+1) with one displaced runner for k ≥ 5 and with two for even
+    k ≥ 6. The finite censuses, the contact decision procedure, the gauge
+    reduction from collision defect and Section 6 are not formalized.
+  authors:
+  - Daniel Dubats
+  responsible_maintainers:
+  - Daniel Dubats
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11J71
+  - 11B75
+sources:
+- title: Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture
+  authors: [Daniel Dubats]
+  type: paper
+  location: https://github.com/manthedan/lonely-runner/blob/f0b26af777c6ecf874c8c5b620e8175220c8ca49/paper/defect-shifts/paper.md
+  relationship: formalizes
+  author_endorsement: participated
+  note: >-
+    Version 2 of 21 December 2026, an unrefereed preprint by the author of
+    this formalization, produced with AI assistance as its transparency
+    note states. The TeX source is paper.tex in the same directory at the
+    same commit. Statement numbers in alignment refer to this version.
+related_formalizations: []
+acknowledgements: Lean and Mathlib contributors.
+status:
+  scope: >-
+    Sixteen compared theorems, all unconditional. They cover Theorem A(ii),
+    Theorem B with Theorem 3.3 and a consequence of Corollary 3.5(a),
+    Theorem 3.8(c), Proposition 2.3 in its parity form, Proposition 2.9,
+    Lemma 4.1(a), Lemma 4.2 for distinct orders, Theorem 4.4, Theorem 5.1
+    and Corollary 3.6 for the set {1,2,3,4,6,9}. Not formalized: Theorem
+    A(i) and (iii), the censuses of Theorems 2.8 and 5.8, collision defect
+    and the gauge lemma, so that Theorem D is proved in the form of
+    Theorem 5.1 for one or two displaced runners, Example 3.4, Proposition
+    3.7, Theorem 3.8(a),(b), Examples 4.3, Proposition 4.5, the contact decision
+    procedure (Lemmas 5.3 and 5.5, Theorem 5.6), the defect ledger and Section 6. Corollary
+    3.6 is not formalized for the other four sets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: DefectShifts.half_shift_six_exact
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.two_defect_beats_half
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.other_half_smaller
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.one_defect_fold
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.fold_quarter
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.consecutive_defect_sharp
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.residue_survival_one_defect
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.residue_survival_two_defect_even
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.half_shift_reflection_iff
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.half_coset_dictionary
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.cyclic_compression
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.collision_count_minimality
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.collision_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.fold_envelope
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.fold_half_level
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DefectShifts.coordinate_minima
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    framework: Codex
+    tool_setup: AI-assisted Lean 4.37.0 proof development with Mathlib, rational arc
+      enumeration and local kernel checks.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Starts are real-valued functions of the speed, and the position is
+    v·t − a(v) where the paper has v·t + α_v. Time reversal identifies the
+    two. The maximum L is not a Lean function. Exact V a r states that r
+    is the maximum, and lower bounds are stated as the existence of a
+    time. Reflection is stated through all superlevel sets, at an
+    arbitrary center. The coset dictionary is stated as an equivalence for
+    every threshold d and admits k = 1. Collision defect and the gauge
+    lemma are not formalized, so the residue theorems are stated for
+    starts a·e_u and a·e_u + b·e_w. Their proofs do not use the
+    _card hypothesis, and the proof of one_defect_fold does not use
+    _hp (positivity). These hypotheses are kept to match the paper. For two
+    displaced runners and odd q the paper bounds the proportion of bad
+    unit times by Euler's function. The Lean proof tests r/q for
+    r = ±1, ±2, ±4 and then r = 3 in the case of residues q/3 and 2q/3.
+    Coset compression is proved for pairwise distinct orders, with the
+    union described by time offsets on the circle. fold_quarter and
+    fold_half_level assume or use the level at every half-integer start,
+    which is more than Corollary 3.5(a) needs. The two-defect comparison
+    concerns the four specified corners, and other_half_smaller, which is
+    not in the paper, records a fifth half-integer start with a smaller
+    value. coordinate_minima covers one of the five sets of Corollary 3.6.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean imports only the challenge and Mathlib. It checks
+    that distZ is the norm on the unit circle, that Exact forces equality
+    at the attaining time, a one-speed instance, an instance of the
+    two-runner residue theorem at q = 7, and that the level of
+    fold_half_level on {1,2,3,5} is below 17/72. CheckSignatures.lean
+    compares theorem types and definition bodies in separate environments
+    and rejects a dependency on the challenge. CheckAxioms.lean covers
+    each compared theorem. Nanoda and Lake Comparator accepted the
+    exports. These replays ran without Bubblewrap because the host denied
+    loopback setup. Daniel Dubats directed the formalization with OpenAI Codex and GPT models and an independent statement and editorial pre-audit with Anthropic Claude models.
+alignment:
+  namespace: DefectShifts
+  statements:
+  - source: Theorem A(ii) and Theorem 2.7, the value 3/22 (L(V) = 1/5 is in coordinate_minima)
+    lean: DefectShifts.half_shift_six_exact
+    module: Solution
+    status: proved
+  - source: Theorem 3.8(c), quoted in the last sentence of Theorem B
+    lean: DefectShifts.two_defect_beats_half
+    module: Solution
+    status: proved
+  - source: Not in the paper. The exact value 3/14 at the half start {2,3} on {1,2,3,5}, below 17/72
+    lean: DefectShifts.other_half_smaller
+    module: Solution
+    status: proved
+  - source: Theorem 3.3, first inequality, in pointwise form for any time good at level r
+    lean: DefectShifts.one_defect_fold
+    module: Solution
+    status: proved
+  - source: Consequence of Corollary 3.5(a). Assumes a common level r at every half-integer start, which is more than the corollary needs
+    lean: DefectShifts.fold_quarter
+    module: Solution
+    status: proved
+  - source: Theorem 5.1, last sentence. L([k]) = 1/(k+1) at the zero start
+    lean: DefectShifts.consecutive_defect_sharp
+    module: Solution
+    status: proved
+  - source: Theorem 5.1(i). This is the case of starts a·e_u. The gauge reduction from defect at most 1 (Lemma 2.2(b)) is not formalized
+    lean: DefectShifts.residue_survival_one_defect
+    module: Solution
+    status: proved
+  - source: Theorem 5.1(ii). This is the case of starts a·e_u + b·e_w. The gauge reduction from defect at most 2 is not formalized
+    lean: DefectShifts.residue_survival_two_defect_even
+    module: Solution
+    status: proved
+  - source: Proposition 2.9, both assertions, with an arbitrary reflection center s
+    lean: DefectShifts.half_shift_reflection_iff
+    module: Solution
+    status: proved
+  - source: Proposition 2.3, second formula, as an equivalence for every threshold d. Lean also allows k = 1
+    lean: DefectShifts.half_coset_dictionary
+    module: Solution
+    status: proved
+  - source: Lemma 4.2 for pairwise distinct orders, one coset per subgroup of the circle
+    lean: DefectShifts.cyclic_compression
+    module: Solution
+    status: proved
+  - source: Theorem C and Theorem 4.4, minimality of k_eff at the zero start
+    lean: DefectShifts.collision_count_minimality
+    module: Solution
+    status: proved
+  - source: Theorem C and Lemma 4.1(a), the bound L ≥ 1/(2 k_eff)
+    lean: DefectShifts.collision_bound
+    module: Solution
+    status: proved
+  - source: Theorem B and Theorem 3.3, both displayed inequalities
+    lean: DefectShifts.fold_envelope
+    module: Solution
+    status: proved
+  - source: Consequence of Corollary 3.5(a). L(V; a·e_u) ≥ min(L_half(V), 1/4)
+    lean: DefectShifts.fold_half_level
+    module: Solution
+    status: proved
+  - source: Theorem 2.7 (L(V) = 1/5) and Corollary 3.6(a),(b) for V = {1,2,3,4,6,9} and B = {2,3,4,6} only
+    lean: DefectShifts.coordinate_minima
+    module: Solution
+    status: proved

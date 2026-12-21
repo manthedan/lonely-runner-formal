@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DefectShifts.half_shift_six_exact",
+    "DefectShifts.two_defect_beats_half",
+    "DefectShifts.other_half_smaller",
+    "DefectShifts.one_defect_fold",
+    "DefectShifts.fold_quarter",
+    "DefectShifts.consecutive_defect_sharp",
+    "DefectShifts.residue_survival_one_defect",
+    "DefectShifts.residue_survival_two_defect_even",
+    "DefectShifts.half_shift_reflection_iff",
+    "DefectShifts.half_coset_dictionary",
+    "DefectShifts.cyclic_compression",
+    "DefectShifts.collision_count_minimality",
+    "DefectShifts.collision_bound",
+    "DefectShifts.fold_envelope",
+    "DefectShifts.fold_half_level",
+    "DefectShifts.coordinate_minima"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -2,7 +2,7 @@
 
 Machine-checked Lean 4 / Mathlib formalizations prepared for [Palomar Registry](https://palomar-registry.org/), accompanying the research preprints in [`manthedan/lonely-runner`](https://github.com/manthedan/lonely-runner).
 
-Every project in this repository is a self-contained Lake package using Lean's `module` system, declarative `lakefile.toml`, a Mathlib-only `Challenge.lean` statement file, a zero-`sorry` `Solution.lean` depending only on `[propext, Classical.choice, Quot.sound]`, `comparator.json`, and `formalization.yaml` (v0.4).
+Each of the eight projects in this repository is a self-contained Lake package using Lean's `module` system, declarative `lakefile.toml`, a Mathlib-only `Challenge.lean` statement file, a zero-`sorry` `Solution.lean` depending only on `[propext, Classical.choice, Quot.sound]`, `comparator.json`, and `formalization.yaml` (v0.4).
 
 ## Formalized Results
 
@@ -15,3 +15,4 @@ Every project in this repository is a self-contained Lake package using Lean's `
 | [`even-cubes/`](even-cubes/) | **Even-order primitive cubes & Kourovka 20.17** — unconditional density bound $|A| \le (2/3+o(1))n$ for even $n$, sharpness, unconditional upper bound on $\gamma(A_n)$, and $\liminf_{n\text{ even}} \gamma(A_n)/n = 1/6$ given Eberhard–Mellon Lemma 3.2 (`PrimitiveFourCycleTypes`). | Lean / Mathlib `v4.37.0` | 3 unconditional + 1 explicit Lemma 3.2, 0 `sorry` |
 | [`coprime-thirds/`](coprime-thirds/) | **Coprime sums at orders divisible by two or three** — unconditional exact maximum, full classification of maximizers (without symmetry), and stability (Eberhard–Mellon 1.2 / Remark 5.5), plus exact $\gamma(A_n) = (5n+9)/18$ ($9\mid n, 5\nmid n$) and $\gamma(A_n) = (1-1/q)n/3 + 2$ ($3\parallel n$) given Eberhard–Mellon Lemma 3.2. | Lean / Mathlib `v4.37.0` | 5 unconditional + 2 explicit Lemma 3.2, 0 `sorry` |
 | [`uniform-count/`](uniform-count/) | **Uniform kernel sums and the rank-three Davenport constant** — unconditional proof that $D(C_n \oplus C_n \oplus C_{nq}) = nq + 2n - 2 + o(n)$ uniformly over all cofactors $q \ge 1$ (no coprimality restriction), together with the uniform exact-sequence kernel-sum theorem across all extensions and target counts (40 unconditional compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` |
+| [`defect-shifts/`](defect-shifts/) | **Half-integer shifts and collision defects** — exact six-speed counterexample $3/22 < 1/7$, reflection and parity criteria, the One-Defect Fold, collision bounds and residue-class survival for one or two displacements (16 compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` in proofs |
