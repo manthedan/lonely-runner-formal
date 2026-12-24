@@ -1,0 +1,23 @@
+module
+import Solution
+#print axioms FourierDegreeThreshold.dStar_attained
+#print axioms FourierDegreeThreshold.dStar_lower_bound
+#print axioms FourierDegreeThreshold.sqrt_le_dStar
+#print axioms FourierDegreeThreshold.dStar_upper_asymptotic
+#print axioms FourierDegreeThreshold.dStar_order
+#print axioms FourierDegreeThreshold.hyperplane_cubature
+#print axioms FourierDegreeThreshold.hyperplane_cubature_finite
+#print axioms FourierDegreeThreshold.weighted_sign_inequality
+#print axioms FourierDegreeThreshold.sqm_upper_asymptotic
+#print axioms FourierDegreeThreshold.sqm_lower_asymptotic
+#print axioms FourierDegreeThreshold.sqm_226_le_111
+#print axioms FourierDegreeThreshold.clear_time_of_dStar_lt
+#print axioms FourierDegreeThreshold.shifted_lonely_runners
+#print axioms FourierDegreeThreshold.positivity_criterion
+#print axioms FourierDegreeThreshold.positivity_criterion_supplement
+#print axioms FourierDegreeThreshold.grid_cubature
+#print axioms FourierDegreeThreshold.supportFunctional_ge
+#print axioms FourierDegreeThreshold.harmonic_taper
+#print axioms FourierDegreeThreshold.six_torus_cubature
+#print axioms FourierDegreeThreshold.dStar_small_values
+#print axioms FourierDegreeThreshold.sparse_extension

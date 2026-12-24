@@ -1,0 +1,30 @@
+name = "FourierDegreeThreshold"
+version = "0.1.0"
+defaultTargets = ["Paper1WeightedSigns", "Paper1FourierCertificates", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+# Lower bound: Sections 2 to 4 of the paper. Namespace `Paper1Signs`.
+[[lean_lib]]
+name = "Paper1WeightedSigns"
+
+# Upper bound: Section 5 of the paper. Namespace `Paper1`.
+[[lean_lib]]
+name = "Paper1FourierCertificates"
+
+# Trusted: the statements, from Mathlib alone, each with `sorry` as its proof.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

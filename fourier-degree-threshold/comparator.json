@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FourierDegreeThreshold.dStar_attained",
+    "FourierDegreeThreshold.dStar_lower_bound",
+    "FourierDegreeThreshold.sqrt_le_dStar",
+    "FourierDegreeThreshold.dStar_upper_asymptotic",
+    "FourierDegreeThreshold.dStar_order",
+    "FourierDegreeThreshold.hyperplane_cubature",
+    "FourierDegreeThreshold.hyperplane_cubature_finite",
+    "FourierDegreeThreshold.weighted_sign_inequality",
+    "FourierDegreeThreshold.sqm_upper_asymptotic",
+    "FourierDegreeThreshold.sqm_lower_asymptotic",
+    "FourierDegreeThreshold.sqm_226_le_111",
+    "FourierDegreeThreshold.clear_time_of_dStar_lt",
+    "FourierDegreeThreshold.shifted_lonely_runners",
+    "FourierDegreeThreshold.positivity_criterion",
+    "FourierDegreeThreshold.positivity_criterion_supplement",
+    "FourierDegreeThreshold.grid_cubature",
+    "FourierDegreeThreshold.supportFunctional_ge",
+    "FourierDegreeThreshold.harmonic_taper",
+    "FourierDegreeThreshold.six_torus_cubature",
+    "FourierDegreeThreshold.dStar_small_values",
+    "FourierDegreeThreshold.sparse_extension"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

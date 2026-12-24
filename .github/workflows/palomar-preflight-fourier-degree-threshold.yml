@@ -1,0 +1,24 @@
+name: Palomar preflight — fourier-degree-threshold
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "fourier-degree-threshold/**"
+      - ".github/workflows/palomar-preflight-fourier-degree-threshold.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+      request_id: fourierdeg01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"fourier-degree-threshold","comparator_config_path":"fourier-degree-threshold/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

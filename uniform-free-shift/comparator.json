@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UniformFreeShift.uniform_separation",
+    "UniformFreeShift.one_lt_iInf_aConst",
+    "UniformFreeShift.exists_large_gap",
+    "UniformFreeShift.uniform_separation_rank",
+    "UniformFreeShift.uniform_separation_real",
+    "UniformFreeShift.isGLB_rank",
+    "UniformFreeShift.shifted_lower_bound",
+    "UniformFreeShift.grid_lower",
+    "UniformFreeShift.aConst_six_eq",
+    "UniformFreeShift.six_rank",
+    "UniformFreeShift.six_real",
+    "UniformFreeShift.six_lt_iff",
+    "UniformFreeShift.six_values",
+    "UniformFreeShift.noncollinear_minima",
+    "UniformFreeShift.sInf_real_eq_sInf_nat",
+    "UniformFreeShift.isGLB_real",
+    "UniformFreeShift.window_lower_bound",
+    "UniformFreeShift.window_sharp_even",
+    "UniformFreeShift.window_odd_tendsto",
+    "UniformFreeShift.joins_forest",
+    "UniformFreeShift.baseline",
+    "UniformFreeShift.baseline_aConst"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,410 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Uniform Separation for Runners with a Free Common Shift
+  description: >-
+    For k ≥ 1, place k runners with distinct integer speeds and arbitrary
+    starting points on the circle ℝ/ℤ and let ‖x‖ be the distance to the
+    nearest integer. For a set V of k integers let Γ(V) be the minimum over
+    phases α of the maximum over a shift s and a time t of min_v ‖s + α_v +
+    v·t‖, and let a_k be the infimum of k·Γ(V) over all such V. Then 2·a_k/k is
+    the length of the largest empty arc guaranteed at some time. For V in ℤ^r
+    the time t ranges over (ℝ/ℤ)^r. This project formalizes the main results of
+    the cited preprint. A forest lemma gives a_k ≥ 1 for k ≥ 2, with a_2 = 1.
+    Uniform separation holds, a_k ≥ 1 + 10^(-600)/2 for every k ≥ 3, so
+    inf_(k≥3) a_k > 1. The infimum of k·Γ(V) over sets of k integer vectors of
+    any rank is again a_k. For k distinct positive integers with midpoint m and
+    diameter D, k·max_t min_i ‖α_i + v_i·t‖ ≥ a_k − k·D/(4m) without the shift.
+    For n ≥ 2 the grid {0,1}×{0,…,n−1} has 2n·Γ ≥ 1 + n/(4(n−1)), with equality
+    at n = 2. For six runners a_6 = 48/35, attained exactly by six-term
+    arithmetic progressions, for integers, integer vectors and real speeds. The
+    integer sets with 6Γ < 24/17 are, up to translation and nonzero dilation,
+    012345, 012456, 012346 and 012347, with values 48/35, 18/13, 7/5 and 7/5,
+    and 012567 has 24/17. The minima of k·Γ over sets not on a line are 3/2,
+    3/2, 25/16, 3/2 for k = 3, 4, 5, 6, and 3/2 is the value of the 2×3 grid.
+    Without the shift, for fixed phases the infimum over distinct positive real
+    speeds of sup_(t≥0) min_i ‖v_i·t + α_i‖ equals the infimum over distinct
+    positive integer speeds. On the first unit window let L_1(v;α) =
+    max_(0≤t≤1) min_i ‖v_i·t + α_i‖. Then k·L_1 ≥ √2 − 1 for real speeds v_i ≥
+    1, allowing repeats. The infimum over distinct such speeds and phases is √2 − 1
+    for each positive even k. The odd infima tend to the same value. Not
+    formalized are the soft proof of inf a_k > 1 by a limiting line system in
+    Section 3, the table of minima by residue class modulo three and the
+    Fourier comparison in Section 4, the exact values w_3, w_4, w_5 and the
+    margin 1/288 of Lemma 4.2, Remark 4.1, the statement that inf L_1 = 0
+    without v_i ≥ 1, and the printed collision test. For the finite
+    classification in Theorem 1.3, the Lean kernel evaluates a verified checker
+    on decision-tree certificates with decide +kernel.
+  authors:
+  - Daniel Dubats
+  responsible_maintainers:
+  - Daniel Dubats
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11J71
+  - 11B25
+  - 52C17
+sources:
+- title: Uniform separation for runners with a free common shift
+  authors: [Daniel Dubats]
+  type: paper
+  location: https://github.com/manthedan/lonely-runner/blob/4a06bdb1056d24c85fbdabbf45c4e85ec2622be5/paper/uniform-free-shift-separation/manuscript.tex
+  relationship: formalizes
+  author_endorsement: participated
+  note: >-
+    An unrefereed preprint by Daniel Dubats, who also directed this
+    formalization, produced with AI assistance. The author line of the TeX
+    source is still a placeholder at the pinned commit. Statement numbers in
+    alignment refer to this version.
+related_formalizations:
+- id: https://github.com/manthedan/lonely-runner/tree/4a06bdb1056d24c85fbdabbf45c4e85ec2622be5/native/formalizations/paper2_uniform_shift/lean
+  relationship: builds-on
+  note: >-
+    This package reuses the Paper2UniformShift proof library from the
+    manuscript’s companion Lean development. It adds a Mathlib-only Challenge,
+    a Solution with 22 compared theorems including explicit graph acyclicity,
+    and checks of the public statements and their signatures.
+acknowledgements: Lean and Mathlib contributors.
+status:
+  scope: >-
+    Twenty-two compared theorems, all unconditional. They cover Theorems 1.1,
+    1.2, 1.3 and 1.4, Lemma 2.2 and Proposition 2.3 in the forms described
+    under fidelity and alignment. Not formalized are the second proof of inf
+    a_k > 1 in Section 3, the table of minima by residue class modulo three and
+    the Fourier comparison at the end of Section 4, the values w_3, w_4, w_5 as
+    stated in Lemma 4.2 and its bound 1/2 + 1/288 for five integers, Remark
+    4.1, the statement after Theorem 1.4 that the infimum of L_1 is zero
+    without v_i ≥ 1, and the collision test of Section 4 with its stability
+    argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: UniformFreeShift.uniform_separation
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.one_lt_iInf_aConst
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.exists_large_gap
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.uniform_separation_rank
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.uniform_separation_real
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.isGLB_rank
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.shifted_lower_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.grid_lower
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.aConst_six_eq
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.six_rank
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.six_real
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.six_lt_iff
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.six_values
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.noncollinear_minima
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.sInf_real_eq_sInf_nat
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.isGLB_real
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.window_lower_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.window_sharp_even
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.window_odd_tendsto
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.joins_forest
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.baseline
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: UniformFreeShift.baseline_aConst
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-6
+    framework: Claude Code
+    tool_setup: AI-assisted Lean 4.37.0 proof development with Mathlib v4.37.0. The
+      decision-tree certificates were found by a randomised search outside Lean and
+      are checked by the Lean kernel.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Statements. Minima, maxima and suprema are written as real infima and
+    suprema. CheckStatements.lean proves that those in Γ(V), for nonempty V,
+    and in L_1 for k ≥ 1 are attained. Theorem 1.2(ii) is stated for every
+    nonempty V, the bound of Theorem 1.4(ii) allows repeated speeds, Lemma 2.2
+    does not assume b < 2, and sets of vectors may have length r = 0. In
+    Theorem 1.4(i) the extra case k = 0 gives L = 0 by the empty runner infimum
+    convention. In six_values the additional invariance clause also allows the
+    empty set, where both sides are zero by the same convention. Lemma 2.2 uses
+    the circle of length 1, so lengths are divided by k. Its joins require a
+    strict successor, which replaces the exclusion of finitely many b.
+    Proposition 2.3 is stated for k·Γ(V) and a_k, not for the largest gap W of
+    Section 2. Phases are real numbers in exists_large_gap and joins_forest and
+    points of ℝ/ℤ elsewhere. Proofs. Theorem 1.1 follows Appendix A with the
+    same constants. The soft proof of inf a_k > 1 in Section 3, by a limiting
+    line system and an infinite descent, is not formalized. The strict
+    inequality in baseline has its own direct proof. Theorem 1.3 keeps the
+    scheme of Section 4, residue patterns modulo 17 followed by lifts through
+    powers of two, but not its collision test. Each excluded pattern has a
+    decision tree that names a time and an arc containing all six runners. A
+    checker proved sound in Lean is evaluated on these trees by the kernel with
+    decide +kernel. Certificates independent of the modulus handle all higher
+    powers of two, in place of the stability argument. The minima for sets off
+    a line are reduced to at most five integer speeds as in the paper, with
+    another choice of direction. The bounds for three, four and five integer
+    speeds are proved by splitting them into parity classes, without the
+    Fourier argument and the margin 1/288 of Lemma 4.2.
+review:
+  status: self-assessed
+  notes: >-
+    No independent human review of the statements is recorded. verify.sh runs
+    all checks. hygiene.py checks the source tree and the agreement of the
+    theorem lists. CheckSignatures.lean compares theorem types and definition
+    bodies in separate environments and rejects a dependency on the challenge.
+    CheckAxioms.lean prints the axioms of each compared theorem and fails if
+    any declaration of the library or of Solution.lean uses another one.
+    CheckStatements.lean imports only the challenge and Mathlib. It checks
+    that the norm is the distance to the nearest integer, that the minimum
+    and maximum in Γ(V) and the maximum in L_1 are attained, that a_k is a
+    genuine infimum, the elements of the grids, the equivalence of the two
+    descriptions of integer progressions, and an instance of a join. Nanoda
+    and Lake Comparator accepted the exports. The local Comparator run used
+    no Bubblewrap sandbox because the host denied loopback setup.
+alignment:
+  namespace: UniformFreeShift
+  statements:
+  - source: "Theorem 1.1, the explicit bound a_k ≥ 1 + 10^(-600)/2 for every k ≥ 3"
+    lean: UniformFreeShift.uniform_separation
+    module: Solution
+    status: proved
+  - source: "Theorem 1.1, first sentence, inf over k ≥ 3 of a_k is greater than 1"
+    lean: UniformFreeShift.one_lt_iInf_aConst
+    module: Solution
+    status: proved
+  - source: "Strengthening of the arc formulation following Theorem 1.1. For k ≥ 3 distinct integer speeds and all starting points, some arc from a runner to its successor is at some time longer than (2 + 10^(-600))/k"
+    lean: UniformFreeShift.exists_large_gap
+    module: Solution
+    status: proved
+  - source: "Consequence of Theorems 1.1 and 1.2(i). The same margin for integer vectors of any length"
+    lean: UniformFreeShift.uniform_separation_rank
+    module: Solution
+    status: proved
+  - source: "Not printed. The same margin for distinct real speeds with real time, from isGLB_real"
+    lean: UniformFreeShift.uniform_separation_real
+    module: Solution
+    status: proved
+  - source: "Theorem 1.2(i), both assertions. Lean also allows r = 0, where V has at most one element"
+    lean: UniformFreeShift.isGLB_rank
+    module: Solution
+    status: proved
+  - source: "Theorem 1.2(ii). Lean needs only a nonempty V instead of k ≥ 3"
+    lean: UniformFreeShift.shifted_lower_bound
+    module: Solution
+    status: proved
+  - source: "Theorem 1.2(iii), the bound for every n ≥ 2 and the value 3/2 at n = 2"
+    lean: UniformFreeShift.grid_lower
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, a_6 = 48/35 and the equality case for six integers"
+    lean: UniformFreeShift.aConst_six_eq
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, bound and equality case for six integer vectors of any rank"
+    lean: UniformFreeShift.six_rank
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, bound and equality case for six real numbers with the supremum over real time"
+    lean: UniformFreeShift.six_real
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, the complete list below 24/17 up to translation and nonzero dilation"
+    lean: UniformFreeShift.six_lt_iff
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, the four values in the table, the value 24/17 at 012567, and invariance under translation and nonzero dilation"
+    lean: UniformFreeShift.six_values
+    module: Solution
+    status: proved
+  - source: "Theorem 1.3, last paragraph. The minima 3/2, 3/2, 25/16, 3/2 for k = 3, 4, 5, 6 and the 2×3 grid"
+    lean: UniformFreeShift.noncollinear_minima
+    module: Solution
+    status: proved
+  - source: "Theorem 1.4(i), extended trivially to k = 0"
+    lean: UniformFreeShift.sInf_real_eq_sInf_nat
+    module: Solution
+    status: proved
+  - source: "Not printed as a theorem. The analogue of Theorem 1.4(i) for the free shift, listed in the Formal verification paragraph"
+    lean: UniformFreeShift.isGLB_real
+    module: Solution
+    status: proved
+  - source: "Theorem 1.4(ii), the universal bound. Lean does not need the speeds to be distinct"
+    lean: UniformFreeShift.window_lower_bound
+    module: Solution
+    status: proved
+  - source: "Theorem 1.4(ii), the infimum for each even k"
+    lean: UniformFreeShift.window_sharp_even
+    module: Solution
+    status: proved
+  - source: "Theorem 1.4(ii), the limit of the infima along odd k = 2m + 1"
+    lean: UniformFreeShift.window_odd_tendsto
+    module: Solution
+    status: proved
+  - source: "Lemma 2.2, both assertions. Lengths are divided by k. The condition b < 2 is not needed"
+    lean: UniformFreeShift.joins_forest
+    module: Solution
+    status: proved
+  - source: "Proposition 2.3 for one set of k ≥ 2 integers, with the strict inequality for k ≥ 3, which also follows from Theorem 1.1"
+    lean: UniformFreeShift.baseline
+    module: Solution
+    status: proved
+  - source: "Proposition 2.3, a_k ≥ 1 for k ≥ 2, and a_2 = 1 from the sentence before it in Section 1.1"
+    lean: UniformFreeShift.baseline_aConst
+    module: Solution
+    status: proved
