@@ -2,7 +2,7 @@
 
 Lean 4.37.0 · Mathlib v4.37.0 · MIT · Daniel Dubats
 
-[Paper (TeX source)](https://github.com/manthedan/lonely-runner/blob/4a06bdb1056d24c85fbdabbf45c4e85ec2622be5/paper/fourier-degree-theta-m-over-log-m/manuscript.tex) · [Statement alignment](formalization.yaml)
+[Paper (TeX source)](https://github.com/manthedan/lonely-runner/blob/97b19ce0babaa2b4cefb0480211c2a9e0ab7a55b/paper/fourier-degree-theta-m-over-log-m/manuscript.tex) · [Statement alignment](formalization.yaml)
 
 ## Context
 
@@ -36,10 +36,10 @@ a relation of length 3 for $m\ge 3$.
 ## Scope and provenance
 
 The source is Daniel Dubats's own AI-assisted, unrefereed preprint, pinned
-above at `manthedan/lonely-runner` commit `4a06bdb1`, directory
-`paper/fourier-degree-theta-m-over-log-m/`. It awaits independent human peer
-review. At that commit the author line of the TeX file is a placeholder and
-the file has no AI disclosure yet. The Lean code was written with Claude Code
+above at `manthedan/lonely-runner` commit `97b19ce0`, directory
+`paper/fourier-degree-theta-m-over-log-m/`. The manuscript discloses AI assistance
+with research and drafting and awaits independent human review.
+The Lean code was written with Claude Code
 and `claude-opus-5-6`. The checks below verify the Lean proofs. We make no
 independent claim of priority.
 

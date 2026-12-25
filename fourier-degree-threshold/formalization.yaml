@@ -29,8 +29,9 @@ project:
     origin. If this fails for some starting positions, the speeds satisfy at
     least (1/2−ξ)k linearly independent relations of length at most
     (1/2+ξ)k/log k. For m large and speeds with all relations longer than
-    (1+ε) m/log m, up to cm further runners with radii of sum at most 1/2−ς
-    can be added. The values d*(2,0) = d*(3,0) = 2, d*(6,0) = d*(7,0) = 4
+    (1+ε) m/log m, if each original radius lies in [0, c/m], up to cm
+    further runners with total radius at most 1/2−ς can be added.
+    The values d*(2,0) = d*(3,0) = 2, d*(6,0) = d*(7,0) = 4
     and d*(4,0), d*(5,0) ∈ {2,3} are also proved. The thresholds m₀ and k₀
     are not explicit. All numbered theorems, propositions and corollaries of
     the paper are formalized, the remarks and open problems are not. Nothing
@@ -56,14 +57,13 @@ sources:
 - title: The Fourier degree of slab-avoiding tests on the torus and shifted lonely runners
   authors: [Daniel Dubats]
   type: paper
-  location: https://github.com/manthedan/lonely-runner/blob/4a06bdb1056d24c85fbdabbf45c4e85ec2622be5/paper/fourier-degree-theta-m-over-log-m/manuscript.tex
+  location: https://github.com/manthedan/lonely-runner/blob/97b19ce0babaa2b4cefb0480211c2a9e0ab7a55b/paper/fourier-degree-theta-m-over-log-m/manuscript.tex
   relationship: formalizes
   author_endorsement: participated
   note: >-
-    The version of the manuscript at the pinned commit. It is an unrefereed
-    preprint by Daniel Dubats, the author of this formalization, produced
-    with AI assistance. The author line of the TeX file at that commit is
-    still a placeholder and the file has no AI disclosure yet. Its paragraph
+    The pinned manuscript credits Daniel Dubats, the author of this
+    formalization, and discloses AI assistance with research and drafting.
+    It awaits independent human review. Its paragraph
     on formal verification describes the two Lean packages from which this
     project was assembled. Statement numbers in alignment refer to this
     version.
