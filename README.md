@@ -2,7 +2,7 @@
 
 Machine-checked Lean 4 / Mathlib formalizations prepared for [Palomar Registry](https://palomar-registry.org/), accompanying the research preprints in [`manthedan/lonely-runner`](https://github.com/manthedan/lonely-runner).
 
-Each of the ten projects in this repository is a self-contained Lake package using Lean's `module` system, declarative `lakefile.toml`, a Mathlib-only `Challenge.lean` statement file, a zero-`sorry` `Solution.lean` depending only on `[propext, Classical.choice, Quot.sound]`, `comparator.json`, and `formalization.yaml` (v0.4).
+Each of the eleven projects in this repository is a self-contained Lake package using Lean's `module` system, declarative `lakefile.toml`, a Mathlib-only `Challenge.lean` statement file, a zero-`sorry` `Solution.lean` depending only on `[propext, Classical.choice, Quot.sound]`, `comparator.json`, and `formalization.yaml` (v0.4).
 
 ## Formalized Results
 
@@ -18,3 +18,4 @@ Each of the ten projects in this repository is a self-contained Lake package usi
 | [`defect-shifts/`](defect-shifts/) | **Half-integer shifts and collision defects** — exact six-speed counterexample $3/22 < 1/7$, reflection and parity criteria, the One-Defect Fold, collision bounds and residue-class survival for one or two displacements (16 compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` in proofs |
 | [`fourier-degree-threshold/`](fourier-degree-threshold/) | **Fourier degree of slab-avoiding tests** — for each fixed $c>0$, the least degree satisfies $d^*(m,r)=\Theta(m/\log m)$ uniformly for $0\le r_i\le c/m$, with applications to shifted lonely runners (21 compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` in proofs |
 | [`uniform-free-shift/`](uniform-free-shift/) | **Uniform separation for runners with a free common shift** — for $k\ge 3$ distinct integer speeds and arbitrary starting points, some time gives an empty arc longer than $(2+10^{-600})/k$ on the unit circle, with the sharp value $a_6=48/35$ for six runners (22 compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` in proofs |
+| [`rifford-first-arrival/`](rifford-first-arrival/) | **First lonely times, exact small cases and dispersion** — exact suprema of the first lonely time in laps of the slowest runner for $k\le 5$, including $S_5=95/66$, and a concentration bound on speeds for late arrivals (22 compared theorems). | Lean / Mathlib `v4.37.0` | Unconditional, 0 `sorry` in proofs |

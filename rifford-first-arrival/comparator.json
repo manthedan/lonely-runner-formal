@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RiffordFirstArrival.tau_eq_min",
+    "RiffordFirstArrival.S_one",
+    "RiffordFirstArrival.S_two",
+    "RiffordFirstArrival.S_three",
+    "RiffordFirstArrival.S_four",
+    "RiffordFirstArrival.S_five",
+    "RiffordFirstArrival.five_late_iff",
+    "RiffordFirstArrival.five_profile",
+    "RiffordFirstArrival.five_second_ratio",
+    "RiffordFirstArrival.S_six_ge",
+    "RiffordFirstArrival.S_seven_ge",
+    "RiffordFirstArrival.S_nine_ge",
+    "RiffordFirstArrival.bonfioli_family",
+    "RiffordFirstArrival.ap_barrier",
+    "RiffordFirstArrival.ap_supremum",
+    "RiffordFirstArrival.dispersion",
+    "RiffordFirstArrival.late_majority",
+    "RiffordFirstArrival.early_of_dispersed",
+    "RiffordFirstArrival.individual_train_barrier",
+    "RiffordFirstArrival.outliers",
+    "RiffordFirstArrival.shifted_concentration",
+    "RiffordFirstArrival.merging"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,25 @@
+name = "RiffordFirstArrival"
+version = "0.1.0"
+defaultTargets = ["Paper3RiffordArrival", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Paper3RiffordArrival"
+
+# Trusted: the statements, from Mathlib alone, each with `sorry` as its proof.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
